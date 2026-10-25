@@ -1,0 +1,35 @@
+{
+  "weapon": "assault_rifle",
+  "asset": "SM_AR7_Vanguard",
+  "parts": 72,
+  "highpoly_tris": 40832,
+  "lod0_tris": 25240,
+  "lod1_tris": 12620,
+  "lod2_tris": 5550,
+  "collision_hulls": 6,
+  "mesh_groups": [
+    "Body",
+    "Glass",
+    "Mag"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_AR7_Vanguard_BaseColor.jpg",
+    "Normal": "T_AR7_Vanguard_Normal.png",
+    "ORM": "T_AR7_Vanguard_ORM.jpg"
+  },
+  "source_materials": [
+    "M_AR7_Barrel",
+    "M_Black_Oxide",
+    "M_Chrome_Nickel",
+    "M_Engraving_Fill",
+    "M_Gunmetal_Anodized",
+    "M_Lens_Glass",
+    "M_Polymer_Black",
+    "M_Polymer_FDE",
+    "M_Rubber_Grip",
+    "M_Steel_Brushed",
+    "M_Steel_Parkerized"
+  ],
+  "bake_time_s": 48
+}

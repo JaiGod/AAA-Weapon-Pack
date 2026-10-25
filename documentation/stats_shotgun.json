@@ -1,0 +1,39 @@
+{
+  "weapon": "shotgun",
+  "asset": "SM_SG12_Breacher",
+  "parts": 82,
+  "highpoly_tris": 42012,
+  "lod0_tris": 28216,
+  "lod1_tris": 14108,
+  "lod2_tris": 6206,
+  "collision_hulls": 6,
+  "mesh_groups": [
+    "Pump",
+    "Body"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_SG12_Breacher_BaseColor.jpg",
+    "Normal": "T_SG12_Breacher_Normal.png",
+    "ORM": "T_SG12_Breacher_ORM.jpg",
+    "Emissive": "T_SG12_Breacher_Emissive.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_Brass",
+    "M_Chrome_Nickel",
+    "M_Engraving_Fill",
+    "M_FiberOptic_Green",
+    "M_Gunmetal_Anodized",
+    "M_Nylon_Webbing",
+    "M_Polymer_Black",
+    "M_Rubber_Grip",
+    "M_SG12_Barrel",
+    "M_SG12_Cerakote",
+    "M_Safety_Red",
+    "M_Shell_Hull_Red",
+    "M_Steel_Brushed",
+    "M_Steel_Parkerized"
+  ],
+  "bake_time_s": 61
+}

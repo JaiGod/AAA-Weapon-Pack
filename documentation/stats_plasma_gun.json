@@ -1,0 +1,41 @@
+{
+  "weapon": "plasma_gun",
+  "asset": "SM_PX3_Nova",
+  "parts": 127,
+  "highpoly_tris": 72436,
+  "lod0_tris": 57448,
+  "lod1_tris": 28724,
+  "lod2_tris": 12637,
+  "collision_hulls": 5,
+  "mesh_groups": [
+    "Body",
+    "Glass"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_PX3_Nova_BaseColor.jpg",
+    "Normal": "T_PX3_Nova_Normal.png",
+    "ORM": "T_PX3_Nova_ORM.jpg",
+    "Emissive": "T_PX3_Nova_Emissive.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_Chrome_Nickel",
+    "M_Coolant",
+    "M_Copper_Coil",
+    "M_Decal_Dark",
+    "M_Gunmetal_Anodized",
+    "M_Hazard_Stripes",
+    "M_PX3_Graphite",
+    "M_PX3_Heat",
+    "M_PX3_Orange",
+    "M_Plasma_Core",
+    "M_Plasma_Glow",
+    "M_Reactor_Glass",
+    "M_Rubber_Grip",
+    "M_Screen",
+    "M_Screen_Text",
+    "M_Warning_Yellow"
+  ],
+  "bake_time_s": 36
+}

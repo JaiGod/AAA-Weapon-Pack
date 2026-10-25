@@ -1,0 +1,7 @@
+*.blend1
+*.blend@
+__pycache__/
+tools/*.log
+tools/*.jpg
+tools/pipe_test.py
+renders/*/turntable/

@@ -1,0 +1,13 @@
+# Blender 5.2.0 LTS MTL File: 'shotgun.blend'
+# www.blender.org
+
+newmtl M_SG12_Breacher
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../textures/shotgun/T_SG12_Breacher_BaseColor.jpg
+map_Ke ../textures/shotgun/T_SG12_Breacher_Emissive.jpg
+map_Bump -bm 1.000000 ../textures/shotgun/T_SG12_Breacher_Normal.png

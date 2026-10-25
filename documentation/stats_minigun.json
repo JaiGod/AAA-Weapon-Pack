@@ -1,0 +1,38 @@
+{
+  "weapon": "minigun",
+  "asset": "SM_M6_Tempest",
+  "parts": 171,
+  "highpoly_tris": 75796,
+  "lod0_tris": 56444,
+  "lod1_tris": 28222,
+  "lod2_tris": 12415,
+  "collision_hulls": 7,
+  "mesh_groups": [
+    "Body",
+    "Barrels",
+    "Belt"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_M6_Tempest_BaseColor.jpg",
+    "Normal": "T_M6_Tempest_Normal.png",
+    "ORM": "T_M6_Tempest_ORM.jpg",
+    "Emissive": "T_M6_Tempest_Emissive.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_Brass",
+    "M_Bullet_Copper",
+    "M_Button_Red",
+    "M_Chrome_Nickel",
+    "M_Engraving_Fill",
+    "M_Gunmetal_Anodized",
+    "M_LED_Green",
+    "M_M6_Barrels",
+    "M_OD_Paint",
+    "M_Rubber_Grip",
+    "M_Steel_Parkerized",
+    "M_Stencil_Yellow"
+  ],
+  "bake_time_s": 64
+}

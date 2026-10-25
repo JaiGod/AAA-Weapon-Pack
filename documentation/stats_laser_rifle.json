@@ -1,0 +1,43 @@
+{
+  "weapon": "laser_rifle",
+  "asset": "SM_LR9_Helios",
+  "parts": 106,
+  "highpoly_tris": 42256,
+  "lod0_tris": 30016,
+  "lod1_tris": 15008,
+  "lod2_tris": 6601,
+  "collision_hulls": 6,
+  "mesh_groups": [
+    "Body",
+    "Cell",
+    "Glass"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_LR9_Helios_BaseColor.jpg",
+    "Normal": "T_LR9_Helios_Normal.png",
+    "ORM": "T_LR9_Helios_ORM.jpg",
+    "Emissive": "T_LR9_Helios_Emissive.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_CarbonFiber",
+    "M_Chamber_Glass",
+    "M_Chrome_Nickel",
+    "M_Copper_Coil",
+    "M_Energy_Core",
+    "M_Energy_Cyan",
+    "M_Engraving_Fill",
+    "M_Gunmetal_Anodized",
+    "M_Heat_Glow",
+    "M_LR9_WhitePaint",
+    "M_Optic_Glass",
+    "M_Polymer_Black",
+    "M_Reticle_Red",
+    "M_Rubber_Grip",
+    "M_Steel_Brushed",
+    "M_Steel_Parkerized",
+    "M_Warning_Yellow"
+  ],
+  "bake_time_s": 52
+}
