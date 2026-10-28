@@ -91,18 +91,19 @@ def save_rgb(path, arr, quality=92):
     im.save_render(path)
     bpy.data.images.remove(im)
 
-THEME = {"assault_rifle": 'warm', "shotgun": 'warm', "minigun": 'cool', "laser_rifle": 'cool', "plasma_gun": 'violet'}
+THEME = {"assault_rifle": 'warm', "shotgun": 'warm', "minigun": 'cool', "laser_rifle": 'cool', "plasma_gun": 'violet',
+         "pistol": 'warm', "smg": 'cool', "sniper_rifle": 'warm', "rocket_launcher": 'warm', "combat_knife": 'cool', "katana": 'warm', "orbital_cannon": 'violet'}
 def main():
     w = sys.argv[sys.argv.index("--") + 1:][0]
     out = os.path.join(ROOT, "renders", w, "turntable"); os.makedirs(out, exist_ok=True)
     root = [o for o in bpy.data.objects if o.name.startswith("WPN_") and o.type == 'EMPTY'][0]
     mn, mx = weapon_bounds(root)
     c = (mn + mx) / 2
-    studio(THEME[w])
+    studio(THEME[w], floor=(w != 'orbital_cannon'))
     cy = bpy.data.objects.get("Cyclorama")
     if cy: cy.location.z = mn.z - 0.10 + 0.5 - c.z
     render_settings((520, 292), 40, fmt='PNG')
-    r = max((mx - mn).length / 2, 0.3)
+    r = max((mx - mn).length / 2, 0.3) * (0.8 if w == 'orbital_cannon' else 1.0)
     cam = camera("Cam", (0, -r * 2.9, r * 0.75), (0, 0, 0), 50)
     N = 24
     frames = []

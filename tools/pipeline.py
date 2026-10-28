@@ -3,7 +3,9 @@ import subprocess, os, sys, time
 BL = r"C:\Program Files\Blender Foundation\Blender 5.2\blender.exe"
 T = os.path.dirname(os.path.abspath(__file__))
 B = os.path.join(os.path.dirname(T), "blender")
-W = ["assault_rifle", "shotgun", "minigun", "laser_rifle", "plasma_gun"]
+W = ["assault_rifle", "shotgun", "minigun", "laser_rifle", "plasma_gun",
+     "pistol", "smg", "sniper_rifle", "rocket_launcher", "combat_knife", "katana", "orbital_cannon"]
+if os.environ.get("WPN"): W = os.environ["WPN"].split(",")
 log = open(os.path.join(T, "pipeline.log"), "a")
 def run(args):
     log.write("RUN %s\n" % " ".join(args[-4:])); log.flush()

@@ -12,11 +12,12 @@ root = [o for o in bpy.data.objects if o.name.startswith("WPN_") and o.type == '
 game = bpy.data.collections["GAME_READY"]
 lod0 = [o for o in game.objects if o.type == 'MESH' and "_LOD" not in o.name and not o.name.startswith("UCX_")]
 mn, mx = weapon_bounds(root)
-studio(cfg['theme'])
-cy = bpy.data.objects.get("Cyclorama"); cy.location.z = mn.z - 0.10 + 0.5
+studio(cfg['theme'], floor=cfg.get('floor', True))
+cy = bpy.data.objects.get("Cyclorama")
+if cy: cy.location.z = mn.z - 0.10 + 0.5
 render_settings((1280, 720), 128)
 sc = bpy.context.scene
-cam = frame_cam(root, cfg['hero'], 70, margin=1.02)
+cam = frame_cam(root, cfg['hero'], 70, margin=cfg.get('margin', 1.02))
 bpy.context.view_layer.update(); aim_backdrop(cam.matrix_world.to_quaternion() @ Vector((0, 0, -1)))
 hp = [o for o in root.children_recursive if o.type == 'MESH']
 def shot(name):
@@ -66,7 +67,9 @@ shot("5_baked")
 
 # 6 texture breakdown sheet
 import numpy as np
-NAMES = {"assault_rifle": "AR7_Vanguard", "shotgun": "SG12_Breacher", "minigun": "M6_Tempest", "laser_rifle": "LR9_Helios", "plasma_gun": "PX3_Nova"}
+NAMES = {"assault_rifle": "AR7_Vanguard", "shotgun": "SG12_Breacher", "minigun": "M6_Tempest", "laser_rifle": "LR9_Helios", "plasma_gun": "PX3_Nova",
+         "pistol": "P9_Warden", "smg": "VX45_Viper", "sniper_rifle": "SR338_Longbow", "rocket_launcher": "RL84_Hammerfall",
+         "combat_knife": "CK7_Fang", "katana": "KT1_Raijin", "orbital_cannon": "OX1_Zenith"}
 N = NAMES[w]; TD = os.path.join(ROOT, "exports", "textures", w)
 cells = []
 for k in ("BaseColor.jpg", "Normal.png", "ORM.jpg", "Emissive.jpg"):

@@ -1,0 +1,27 @@
+{
+  "weapon": "combat_knife",
+  "asset": "SM_CK7_Fang",
+  "parts": 13,
+  "highpoly_tris": 7944,
+  "lod0_tris": 5396,
+  "lod1_tris": 2698,
+  "lod2_tris": 1186,
+  "collision_hulls": 5,
+  "mesh_groups": [
+    "Body"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_CK7_Fang_BaseColor.jpg",
+    "Normal": "T_CK7_Fang_Normal.png",
+    "ORM": "T_CK7_Fang_ORM.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_CK7_DLC_Steel",
+    "M_CK7_G10",
+    "M_Engraving_Fill",
+    "M_Steel_Parkerized"
+  ],
+  "bake_time_s": 47
+}

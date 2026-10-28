@@ -1,0 +1,40 @@
+{
+  "weapon": "rocket_launcher",
+  "asset": "SM_RL84_Hammerfall",
+  "parts": 54,
+  "highpoly_tris": 29198,
+  "lod0_tris": 19156,
+  "lod1_tris": 9578,
+  "lod2_tris": 4212,
+  "collision_hulls": 6,
+  "mesh_groups": [
+    "Body",
+    "Rocket",
+    "Glass"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_RL84_Hammerfall_BaseColor.jpg",
+    "Normal": "T_RL84_Hammerfall_Normal.png",
+    "ORM": "T_RL84_Hammerfall_ORM.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_Brass",
+    "M_CarbonFiber",
+    "M_Engraving_Fill",
+    "M_Gunmetal_Anodized",
+    "M_Paint_Red",
+    "M_Paint_Yellow",
+    "M_Polymer_Black",
+    "M_RL84_OliveDrab",
+    "M_RL84_Venturi",
+    "M_RL84_Warhead",
+    "M_Rubber_Grip",
+    "M_Sight_Glass",
+    "M_Steel_Brushed",
+    "M_Steel_Parkerized",
+    "M_Stencil_Red"
+  ],
+  "bake_time_s": 53
+}

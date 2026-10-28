@@ -1,6 +1,6 @@
 # Design Notes
 
-All five weapons were modeled **procedurally in Blender 5.2 with Python** (see `tools/`). Every part is built from a small hard-surface toolkit (`tools/wlib.py`): lathe/revolve profiles, extruded 2D silhouettes with filleted corners, swept pipes, Picatinny/M-LOK generators and boolean cutters. Because the models are code, every dimension is real-world (metres) and every weapon can be regenerated or tweaked by editing a number.
+All twelve weapons were modeled **procedurally in Blender 5.2 with Python** (see `tools/`). Every part is built from a small hard-surface toolkit (`tools/wlib.py`): lathe/revolve profiles, extruded 2D silhouettes with filleted corners, swept pipes, Picatinny/M-LOK generators and boolean cutters. Because the models are code, every dimension is real-world (metres) and every weapon can be regenerated or tweaked by editing a number.
 
 Fictional manufacturer: **Jaking Armory** (a Jaking Company production). All names, markings and serial numbers are fictional.
 
@@ -61,3 +61,56 @@ Sci-fi but engineered: every glowing part has a physical reason to exist.
 - Twin coolant tanks with glass windows, straps, brackets and coolant lines
 - Charge display (emissive screen), hazard striping, warning labels
 - Pistol grip, vertical foregrip, carry handle and shoulder brace
+
+## 6. SR-338 "Longbow" - bolt-action precision rifle
+.338 Lapua Magnum long-range rifle on an aluminium chassis.
+- Round receiver with ejection port, recoil lug, **polished bolt with lug raceways**, bolt shroud with red cocking indicator, swept bolt handle and tactical knob
+- Heavy barrel with **six flutes** cut by rotated boolean boxes, three-port muzzle brake with side and top ports, heat discolouration at the muzzle
+- **5-25x56 scope**: lathed body with objective and ocular bells, coated glass, ribbed rubber magnification ring with numbers, **knurled elevation turret** (24 boolean grooves), windage and parallax turrets, two rings with clamp screws
+- Chassis with integral magwell, flat-face trigger, trigger guard, safety, mag release; detachable 5-round magazine
+- Octagonal M-LOK forend (45 slots), top rail, QD cup; **bipod folded forward** with extension tubes, locks and rubber feet
+- Skeletonized folding stock (boolean windows) with hinge, adjustable cheek riser on posts, rear monopod, recoil pad
+
+## 7. RL-84 "Hammerfall" - shoulder-fired rocket launcher
+- 84 mm launch tube in olive drab with a **carbon-fibre centre wrap**, four clamp bands with screws, sling swivels
+- Flared rear venturi with throat, flow cone and three struts
+- **HEAT round loaded in the muzzle**: ogive warhead with yellow HE band, stand-off fuze probe, brass tip, stencil
+- Left-mounted optical sight: body, glass front and rear, rubber eyecup, knurled range dial; backup flip-up front post and rear peep
+- Fire-control housing, pistol grip, trigger and guard, cocking lever with pivot, red safety, vertical foregrip, rubber shoulder rest
+- Stencils: name, serial, red BACKBLAST warning with arrows
+
+## 8. VX-45 "Viper" - suppressed submachine gun
+- Machined upper with ejection port (chrome bolt and extractor visible), side flutes, charging slot and knob, end cap
+- Polymer lower with integral magwell and trigger guard, rubber pistol grip, ambidextrous S-1-F selector, mag release, pins, engraved markings
+- Straight 25-round .45 magazine with witness holes, ribs and baseplate
+- Octagonal M-LOK handguard, threaded barrel and a **suppressor with turned grooves and wrench flats**
+- **Mini reflex sight** with hood, amber-tinted glass and an emissive red dot; flip-up irons
+- Collapsing chrome rod stock, cheek rest, butt plate and rubber pad, QD sling cup
+
+## 9. P-9 "Warden" - striker-fired service pistol
+- Nitride slide with **angled front and rear serrations**, top chamfers, ejection port, optics cut with cover plate and screws, extractor, striker back plate
+- **Gold TiN barrel**: visible hood in the port and crown at the muzzle
+- Night sights with **green tritium inserts**
+- Polymer frame: accessory rail slots, beavertail, trigger guard opening cut by a profile cutter, stippled rubber grip panel, trigger with safety blade, slide stop, takedown levers, pins, mag release
+- Magazine with extended baseplate
+
+## 10. CK-7 "Fang" - fixed-blade combat knife
+- Blade built with the new `wlib.loft` helper from **60 cross-sections**: flat grind down to a true edge, ricasso, distal taper and clip point all come from three profile curves (spine, edge, thickness)
+- Fuller and thumb jimping cut with booleans; DLC coating worn to bright steel on the edges
+- Black-oxide guard and ferrule; textured OD G10 scales with finger grooves on a full tang, Torx scale bolts, lined lanyard hole
+- Glass-breaker pommel with crossed slots
+
+## 11. KT-1 "Raijin" - katana
+- Blade lofted along a parabolic **sori** (1.8 cm), each cross-section rotated to the curve: peaked mune, shinogi ridge, edge, rounded kissaki
+- Custom steel shader: **hamon** temper line computed in object space (distance from the curved edge plus a wave and noise), frosty hamon vs. dark polished jigane, stretched forging grain
+- Brass habaki and seppa, iron tsuba with sukashi openings and a raised rim
+- Samegawa handle core, **two counter-wound flat silk ribbons** (lofted rectangles following a helix frame) forming the diamond pattern
+- Gold thunderbolt menuki (Raijin is the thunder god), gold fuchi and kashira, bamboo mekugi
+
+## 12. OX-1 "Zenith" - orbital satellite laser cannon
+A 3.4 m strike satellite: the "weapon" is the whole spacecraft. Rendered on a floorless black backdrop.
+- Hexagonal bus wrapped in **gold multi-layer insulation**: custom shader with noise crinkles and Voronoi creases in the bump
+- Laser cannon: collar, stepped barrel, **13-fin cooling stack** (one lathe profile), four capacitor banks with glowing bands and clamps, copper energy conduits, emissive strips, emitter lens behind a focusing crystal, muzzle glow ring
+- Two solar wings with booms, yokes, hinges and six panels using a **procedural solar-cell grid** (Brick texture)
+- Power module with glow rings, two radiators with heat pipes, four main engine nozzles, four RCS blocks
+- Gimballed high-gain dish (parabolic lathe) with feed horn and struts, star trackers, targeting sensor ball

@@ -256,6 +256,36 @@ def pipe(name, pts, r, loc=(0, 0, 0), smooth=True, res=10, bres=3, rot=(0, 0, 0)
     fin.setdefault("bevel", 0)
     return finish(ob, **fin)
 
+def loft(name, rings, loc=(0, 0, 0), rot=(0, 0, 0), cap_start=True, cap_end=True, cutter=False, sharp=32, **fin):
+    """Skin a list of closed cross-section rings [(x,y,z),...]; a 1-point ring makes a tip."""
+    bm = bmesh.new()
+    R = [[bm.verts.new(p) for p in ring] for ring in rings]
+    for A, B in zip(R[:-1], R[1:]):
+        if len(A) == 1 and len(B) == 1:
+            continue
+        n = len(B) if len(A) == 1 else len(A)
+        for i in range(n):
+            j = (i + 1) % n
+            try:
+                if len(A) == 1: bm.faces.new((A[0], B[i], B[j]))
+                elif len(B) == 1: bm.faces.new((A[i], A[j], B[0]))
+                else: bm.faces.new((A[i], A[j], B[j], B[i]))
+            except ValueError:
+                pass
+    if cap_start and len(R[0]) > 2: bm.faces.new(list(reversed(R[0])))
+    if cap_end and len(R[-1]) > 2: bm.faces.new(R[-1])
+    ob = _mk(name, bm, loc, rot, cutter, sharp)
+    return finish(ob, **fin) if not cutter else ob
+
+def interp(table, x):
+    """piecewise-linear lookup in [(x, v), ...]"""
+    if x <= table[0][0]: return table[0][1]
+    for (x0, v0), (x1, v1) in zip(table[:-1], table[1:]):
+        if x <= x1:
+            t = (x - x0) / (x1 - x0) if x1 > x0 else 0.0
+            return v0 + (v1 - v0) * t
+    return table[-1][1]
+
 def helix(r, pitch, length, n_per_turn=24, start=0.0):
     turns = length / pitch
     N = int(turns * n_per_turn) + 1
@@ -700,8 +730,10 @@ def weapon_bounds(root):
     for o in root.children_recursive:
         if o.type != 'MESH' or o.hide_render: continue
         oe = o.evaluated_get(dg)
-        for c in oe.bound_box:
-            w = oe.matrix_world @ Vector(c)
+        pts = [oe.matrix_world @ Vector(c) for c in oe.bound_box]
+        if max(abs(v) for p in pts for v in p) > 100.0:
+            continue          # ignore boolean/bevel solver outliers (stray vertices far from the model)
+        for w in pts:
             mn = Vector(map(min, mn, w)); mx = Vector(map(max, mx, w))
     return mn, mx
 

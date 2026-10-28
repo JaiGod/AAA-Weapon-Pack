@@ -7,7 +7,9 @@ sys.path.insert(0, os.path.dirname(__file__))
 from wlib import *
 from mathutils import Vector, Matrix
 
-NAMES = {"assault_rifle": "AR7_Vanguard", "shotgun": "SG12_Breacher", "minigun": "M6_Tempest", "laser_rifle": "LR9_Helios", "plasma_gun": "PX3_Nova"}
+NAMES = {"assault_rifle": "AR7_Vanguard", "shotgun": "SG12_Breacher", "minigun": "M6_Tempest", "laser_rifle": "LR9_Helios", "plasma_gun": "PX3_Nova",
+         "pistol": "P9_Warden", "smg": "VX45_Viper", "sniper_rifle": "SR338_Longbow", "rocket_launcher": "RL84_Hammerfall",
+         "combat_knife": "CK7_Fang", "katana": "KT1_Raijin", "orbital_cannon": "OX1_Zenith"}
 argv = sys.argv[sys.argv.index("--") + 1:]
 W = argv[0]; TEX = int(argv[1]) if len(argv) > 1 else 4096
 NAME = NAMES[W]

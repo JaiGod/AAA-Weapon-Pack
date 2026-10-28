@@ -1,0 +1,36 @@
+{
+  "weapon": "smg",
+  "asset": "SM_VX45_Viper",
+  "parts": 51,
+  "highpoly_tris": 26116,
+  "lod0_tris": 16868,
+  "lod1_tris": 8434,
+  "lod2_tris": 3710,
+  "collision_hulls": 6,
+  "mesh_groups": [
+    "Body",
+    "Mag",
+    "Glass"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_VX45_Viper_BaseColor.jpg",
+    "Normal": "T_VX45_Viper_Normal.png",
+    "ORM": "T_VX45_Viper_ORM.jpg",
+    "Emissive": "T_VX45_Viper_Emissive.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_Chrome_Nickel",
+    "M_Engraving_Fill",
+    "M_Gunmetal_Anodized",
+    "M_Polymer_Black",
+    "M_Reflex_Glass",
+    "M_Reticle_Red",
+    "M_Rubber_Grip",
+    "M_Steel_Brushed",
+    "M_Steel_Parkerized",
+    "M_VX45_Suppressor"
+  ],
+  "bake_time_s": 60
+}

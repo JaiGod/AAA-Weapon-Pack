@@ -1,0 +1,23 @@
+# Blender 5.2.0 LTS MTL File: 'orbital_cannon.blend'
+# www.blender.org
+
+newmtl M_OX1_Zenith
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../textures/orbital_cannon/T_OX1_Zenith_BaseColor.jpg
+map_Ke ../textures/orbital_cannon/T_OX1_Zenith_Emissive.jpg
+map_Bump -bm 1.000000 ../textures/orbital_cannon/T_OX1_Zenith_Normal.png
+
+newmtl M_OX1_Zenith_Glass
+Ns 940.900024
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2

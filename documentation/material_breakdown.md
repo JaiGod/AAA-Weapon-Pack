@@ -30,6 +30,13 @@ Every surface uses one procedural PBR shader (`wlib.pbr`) with parameters per ma
 | `M_LR9_WhitePaint` | laser armour shells | 0 | 0.36 | chips to aluminium |
 | `M_PX3_Graphite` / `M_PX3_Orange` | plasma body / accents | 0.35 / 0 | 0.42 / 0.4 | painted coatings |
 | `M_Energy_*`, `M_Plasma_*` | glowing parts | - | - | emissive; plasma uses distorted noise colour ramp |
+| `M_RL84_OliveDrab`, `M_SR338_Cerakote` | launcher tube, rifle chassis | 0 / 0.2 | 0.52-0.62 | painted coatings worn to metal |
+| `M_P9_Barrel_TiN` | pistol barrel | 1.0 | 0.28 | gold titanium-nitride |
+| `M_CK7_DLC_Steel`, `M_CK7_G10` | knife blade / scales | 0.9 / 0 | 0.30 / 0.64 | coating worn at edges / stippled fibreglass |
+| `M_KT1_Tamahagane` | katana blade | 1.0 | 0.11-0.36 | custom shader: object-space hamon, forging grain |
+| `M_KT1_Samegawa`, `M_KT1_Ito_Silk` | katana handle | 0 | 0.62 / 0.72 | ray-skin stipple / silk wrap |
+| `M_OX1_MLI_Gold_Foil` | satellite bus | 1.0 | 0.12-0.32 | custom shader: crinkle bump from noise + Voronoi creases |
+| `M_OX1_Solar_Cells` | solar arrays | 0.25-1.0 | 0.12-0.35 | Brick-texture cell grid with silver busbars, clear coat |
 | `M_*_Glass` | chambers, lenses, optic | - | 0.02 | transmission 1.0, exported as a separate glass mesh |
 
 ## Baked texture set (per weapon, 4096 x 4096)

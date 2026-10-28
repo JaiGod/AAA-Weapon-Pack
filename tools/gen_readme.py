@@ -19,6 +19,48 @@ W = [
   ["Perforated heat shield, breaching muzzle with crenellated teeth", "Ribbed sliding pump with action bars, magazine tube and knurled cap",
    "Side-saddle (6) and stock carrier (5): **every 12 ga shell modeled**", "Shell visible in the loading port, ghost-ring rear + fibre-optic front sight",
    "Tactical pistol-grip stock with rubber panel and grooved recoil pad"]),
+ ("sniper_rifle", "SR-338 \"Longbow\"", "Bolt-Action Precision Rifle", ".338 Lapua Magnum, 24.5\" fluted barrel",
+  ["Round receiver with open ejection port, **polished bolt with lug raceways**, shroud, red cocking indicator and tactical bolt knob",
+   "Heavy barrel with **six machined flutes** and a three-port muzzle brake with heat discolouration",
+   "5-25x56 scope: objective and ocular glass, **knurled elevation turret**, windage/parallax turrets, ribbed magnification ring, two rings on Picatinny",
+   "Aluminium chassis with octagonal M-LOK forend (45 slots), detachable 5-round magazine, flat-face trigger",
+   "Skeletonized folding stock with adjustable cheek riser, monopod, recoil pad and a **folded bipod** with extensions and rubber feet"]),
+ ("rocket_launcher", "RL-84 \"Hammerfall\"", "Shoulder-Fired Rocket Launcher", "84 mm recoilless, HEAT round loaded",
+  ["Olive-drab launch tube with **carbon-fibre wrap**, clamp bands, sling swivels and stencilled markings",
+   "Flared rear **venturi** with throat cone and struts, sooty interior",
+   "**HEAT warhead loaded in the muzzle**: ogive, yellow HE band, stand-off fuze probe with brass tip",
+   "Side-mounted optical sight with glass, rubber eyecup and knurled range dial, plus flip-up backup irons",
+   "Fire-control housing with pistol grip, cocking lever, red safety, vertical foregrip and rubber shoulder rest"]),
+ ("smg", "VX-45 \"Viper\"", "Suppressed Submachine Gun", ".45 ACP, 25-round magazine",
+  ["Machined upper with ejection port showing the **chrome bolt**, side flutes and non-reciprocating charging knob",
+   "Integrated **mini reflex sight** with tinted glass and an emissive red dot, plus flip-up irons on a full-length rail",
+   "Octagonal M-LOK handguard and a **knurl-grooved suppressor** with wrench flats",
+   "Straight 25-round magazine with witness holes, ambidextrous S-1-F selector, engraved markings",
+   "Collapsing chrome rod stock with cheek rest, butt plate and rubber pad"]),
+ ("pistol", "P-9 \"Warden\"", "Striker-Fired Service Pistol", "9x19mm, 17-round magazine",
+  ["Nitride slide with **angled front and rear serrations**, top chamfers and an optics-ready cut with cover plate",
+   "**Gold TiN barrel** visible through the ejection port and at the muzzle",
+   "Night sights with **green tritium inserts** (emissive)",
+   "Polymer frame with stippled grip panel, accessory rail, beavertail, trigger safety blade, slide stop and takedown levers",
+   "Flush magazine with extended baseplate, engraved slide and frame markings"]),
+ ("combat_knife", "CK-7 \"Fang\"", "Fixed-Blade Combat Knife", "7\" clip-point blade, DLC-coated steel",
+  ["**Lofted blade cross-sections**: flat grind to a true edge, distal taper, clip point, unsharpened ricasso",
+   "Fuller and thumb jimping cut into the spine; DLC coating worn back to bright steel at the edges",
+   "Black-oxide guard with finger hook and ferrule",
+   "Textured OD G10 scales with **finger grooves**, Torx scale bolts and a lined lanyard hole on a full tang",
+   "Crenellated glass-breaker pommel"]),
+ ("katana", "KT-1 \"Raijin\"", "Katana", "70.5 cm blade, 1.8 cm sori",
+  ["Blade lofted along a **true curvature (sori)** with shinogi ridge, peaked mune and a rounded kissaki",
+   "**Procedural hamon** (temper line) and forging grain in the steel shader",
+   "Brass habaki, seppa washers and an iron tsuba with sukashi openings",
+   "Samegawa (ray skin) handle with **counter-wound flat silk ito** forming the diamond windows",
+   "Gold menuki shaped as thunderbolts (Raijin, the thunder god), fuchi, kashira and a bamboo mekugi peg"]),
+ ("orbital_cannon", "OX-1 \"Zenith\"", "Orbital Satellite Laser Cannon", "Directed-energy strike satellite, 3.4 m span",
+  ["Hexagonal spacecraft bus wrapped in **crinkled gold MLI foil** with longerons and white end plates",
+   "Laser cannon with 13-fin cooling stack, four capacitor banks with **glowing energy bands**, copper conduits and a focusing crystal",
+   "Two solar-array wings (six panels) with a **procedural solar-cell grid**",
+   "Power module with radiators and heat pipes, four main engines and RCS thruster blocks",
+   "Gimballed high-gain antenna dish with feed horn, star trackers and a targeting sensor ball"]),
 ]
 def st(w):
     s = json.load(open(os.path.join(R, "documentation", "stats_%s.json" % w)))
@@ -33,7 +75,7 @@ a = L.append
 a('<p align="center">' + img("renders/group/banner.jpg", "100%", "Jaking Armory AAA Weapon Pack") + '</p>')
 a('')
 a('<h1 align="center">Jaking Armory &mdash; AAA Weapon Pack</h1>')
-a('<p align="center"><b>Five detailed, realistic, game-ready weapons built in Blender</b><br>Rotary Minigun &bull; Laser Rifle &bull; Plasma Cannon &bull; Assault Rifle &bull; Combat Shotgun</p>')
+a('<p align="center"><b>Twelve detailed, realistic, game-ready weapons built in Blender</b><br>Rotary Minigun &bull; Laser Rifle &bull; Plasma Cannon &bull; Assault Rifle &bull; Combat Shotgun &bull; Precision Rifle<br>Rocket Launcher &bull; Submachine Gun &bull; Pistol &bull; Combat Knife &bull; Katana &bull; Orbital Laser Satellite</p>')
 a('<p align="center">')
 for b in ("Blender-5.2-orange?logo=blender&logoColor=white", "Render-Cycles%20GPU-blue", "Textures-4K%20PBR-green", "Engine-Unreal%20Ready-black?logo=unrealengine",
           "Formats-.blend%20%7C%20FBX%20%7C%20OBJ-informational", "License-MIT%20%2F%20CC%20BY%204.0-lightgrey"):
@@ -42,7 +84,7 @@ a('</p>')
 a('')
 a('## Overview')
 a('')
-a('A portfolio-grade hard-surface weapon pack: two modern firearms, a heavy rotary minigun and two sci-fi energy weapons with believable engineering. '
+a('A portfolio-grade weapon pack: six modern firearms (assault rifle, shotgun, precision rifle, SMG, pistol, rocket launcher), a heavy rotary minigun, two melee weapons (combat knife, katana) and three sci-fi energy weapons (laser rifle, plasma cannon and an orbital laser satellite), all with believable engineering. '
   'Every model is built at **real-world scale** from hundreds of individually modeled parts (pins, screws, springs of copper coil, cartridges, shells), shaded with '
   '**layered procedural PBR materials** (edge wear, scratches, cavity dirt, heat discolouration, carbon fibre, emissive energy), and shipped as an '
   '**Unreal-ready game asset**: optimized low-poly meshes, a shared UV atlas, **4K baked texture sets** (BaseColor / Normal / ORM / Emissive), 3 LODs and `UCX_` collision.')
@@ -106,7 +148,9 @@ for w, name, cls, cal, feats in W:
 a('')
 a('# Lineup & Scale')
 a('')
-a('<p align="center">' + img("renders/group/lineup.jpg", "70%", "lineup") + '</p>')
+a('<p align="center">' + img("renders/group/lineup.jpg", "100%", "lineup") + '</p>')
+a('')
+a('<sub>All handheld weapons at true scale with a 1 m scale bar. The OX-1 Zenith satellite (3.4 m span) is shown in its own section.</sub>')
 a('')
 a('# Development Process')
 a('')
@@ -145,10 +189,10 @@ a('# Unreal Engine Ready')
 a('')
 a('Not imported into Unreal for this project, but prepared exactly as if shipping to UE5:')
 a('')
-a('- Real-world scale, **+X forward / +Z up**, pivots at the grip (minigun: rotor axis so the barrel group spins in place)')
+a('- Real-world scale, **+X forward / +Z up**, pivots at the grip (minigun: rotor axis; knife and katana: the guard; satellite: centre of the bus)')
 a('- Unreal naming: `SM_` meshes, `UCX_` collision hulls, `T_` textures, `M_` materials')
 a('- **ORM channel packing** (R = AO, G = Roughness, B = Metallic) to plug straight into a UE material')
-a('- 3 LODs per weapon, separate meshes for animated parts (magazine, pump, barrel cluster, belt, power cell) and glass')
+a('- 3 LODs per weapon, separate meshes for animated parts (magazine, pump, barrel cluster, belt, power cell, rocket, scope, antenna dish, solar arrays) and glass')
 a('')
 a('Step-by-step import settings: [`documentation/unreal_import_guide.md`](documentation/unreal_import_guide.md)')
 a('')
@@ -159,7 +203,8 @@ a('AAA-Weapon-Pack/')
 a('├── README.md')
 a('├── LICENSE')
 a('├── blender/            # .blend masters (high poly + GAME_READY collection)')
-a('│   ├── minigun.blend  laser_rifle.blend  plasma_gun.blend  assault_rifle.blend  shotgun.blend')
+a('│   ├── minigun.blend  laser_rifle.blend  plasma_gun.blend  assault_rifle.blend  shotgun.blend  sniper_rifle.blend')
+a('│   ├── rocket_launcher.blend  smg.blend  pistol.blend  combat_knife.blend  katana.blend  orbital_cannon.blend')
 a('├── exports/')
 a('│   ├── fbx/            # SM_<Name>.fbx (LOD0 + UCX), SM_<Name>_LOD1.fbx, SM_<Name>_LOD2.fbx')
 a('│   ├── obj/            # SM_<Name>.obj + .mtl')

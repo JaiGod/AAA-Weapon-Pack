@@ -1,0 +1,29 @@
+{
+  "weapon": "katana",
+  "asset": "SM_KT1_Raijin",
+  "parts": 15,
+  "highpoly_tris": 19436,
+  "lod0_tris": 13956,
+  "lod1_tris": 6978,
+  "lod2_tris": 3070,
+  "collision_hulls": 5,
+  "mesh_groups": [
+    "Body"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_KT1_Raijin_BaseColor.jpg",
+    "Normal": "T_KT1_Raijin_Normal.png",
+    "ORM": "T_KT1_Raijin_ORM.jpg"
+  },
+  "source_materials": [
+    "M_Brass",
+    "M_KT1_Bamboo",
+    "M_KT1_Gold",
+    "M_KT1_Iron_Patina",
+    "M_KT1_Ito_Silk",
+    "M_KT1_Samegawa",
+    "M_KT1_Tamahagane"
+  ],
+  "bake_time_s": 25
+}

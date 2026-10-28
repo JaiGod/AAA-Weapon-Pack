@@ -1,0 +1,34 @@
+{
+  "weapon": "pistol",
+  "asset": "SM_P9_Warden",
+  "parts": 31,
+  "highpoly_tris": 12934,
+  "lod0_tris": 6536,
+  "lod1_tris": 3268,
+  "lod2_tris": 1436,
+  "collision_hulls": 6,
+  "mesh_groups": [
+    "Body",
+    "Mag"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_P9_Warden_BaseColor.jpg",
+    "Normal": "T_P9_Warden_Normal.png",
+    "ORM": "T_P9_Warden_ORM.jpg",
+    "Emissive": "T_P9_Warden_Emissive.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_Engraving_Fill",
+    "M_Gunmetal_Anodized",
+    "M_P9_Barrel_TiN",
+    "M_P9_Slide_Nitride",
+    "M_Paint_Red",
+    "M_Polymer_Black",
+    "M_Rubber_Grip",
+    "M_Steel_Parkerized",
+    "M_Tritium_Green"
+  ],
+  "bake_time_s": 67
+}

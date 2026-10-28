@@ -1,0 +1,23 @@
+# Blender 5.2.0 LTS MTL File: 'rocket_launcher.blend'
+# www.blender.org
+
+newmtl M_RL84_Hammerfall
+Ns 250.000000
+Ka 1.000000 1.000000 1.000000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2
+map_Kd ../textures/rocket_launcher/T_RL84_Hammerfall_BaseColor.jpg
+map_Bump -bm 1.000000 ../textures/rocket_launcher/T_RL84_Hammerfall_Normal.png
+
+newmtl M_RL84_Hammerfall_Glass
+Ns 940.900024
+Ka 1.000000 1.000000 1.000000
+Kd 0.800000 0.800000 0.800000
+Ks 0.500000 0.500000 0.500000
+Ke 0.000000 0.000000 0.000000
+Ni 1.500000
+d 1.000000
+illum 2

@@ -1,0 +1,42 @@
+{
+  "weapon": "orbital_cannon",
+  "asset": "SM_OX1_Zenith",
+  "parts": 125,
+  "highpoly_tris": 55864,
+  "lod0_tris": 40744,
+  "lod1_tris": 20372,
+  "lod2_tris": 8958,
+  "collision_hulls": 7,
+  "mesh_groups": [
+    "Dish",
+    "Array",
+    "Body",
+    "Glass"
+  ],
+  "texture_size": 4096,
+  "textures": {
+    "BaseColor": "T_OX1_Zenith_BaseColor.jpg",
+    "Normal": "T_OX1_Zenith_Normal.png",
+    "ORM": "T_OX1_Zenith_ORM.jpg",
+    "Emissive": "T_OX1_Zenith_Emissive.jpg"
+  },
+  "source_materials": [
+    "M_Black_Oxide",
+    "M_Copper_Coil",
+    "M_Gunmetal_Anodized",
+    "M_Lens_Glass",
+    "M_OX1_Crystal",
+    "M_OX1_Decal",
+    "M_OX1_Energy",
+    "M_OX1_Laser_Core",
+    "M_OX1_MLI_Gold_Foil",
+    "M_OX1_Nozzle",
+    "M_OX1_Sensor_Glass",
+    "M_OX1_Solar_Cells",
+    "M_OX1_White_Paint",
+    "M_Steel_Brushed",
+    "M_Steel_Parkerized",
+    "M_Stencil_Red"
+  ],
+  "bake_time_s": 58
+}
