@@ -1,0 +1,38 @@
+{
+ "name": "rocket_launcher",
+ "size_m": [
+  1.408,
+  0.191,
+  0.277
+ ],
+ "parts": {
+  "Rocket": 4068,
+  "Body": 16150,
+  "Decals": 16668,
+  "Glass": 248
+ },
+ "glow": {},
+ "glass": true,
+ "offset": [
+  0.09419,
+  0.0273,
+  -0.17975
+ ],
+ "min": [
+  -0.60962,
+  -0.06841,
+  -0.17975
+ ],
+ "max": [
+  0.798,
+  0.123,
+  0.097
+ ],
+ "maps": {
+  "Color": "rocket_launcher_Color.png",
+  "Normal": "rocket_launcher_Normal.png",
+  "Metal": "rocket_launcher_Metal.png",
+  "Rough": "rocket_launcher_Rough.png"
+ },
+ "seconds": 15
+}

@@ -1,0 +1,33 @@
+{
+ "name": "launcher",
+ "size_m": [
+  2.593,
+  2.593,
+  1.796
+ ],
+ "parts": {
+  "Base": 2224,
+  "Sensor": 228,
+  "Glass": 92,
+  "Glow_Glow_Red": 60,
+  "Pad": 1084,
+  "Pod": 4990,
+  "Decals": 5214,
+  "Crate": 1570
+ },
+ "glow": {
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "launcher_Color.png",
+  "Normal": "launcher_Normal.png",
+  "Metal": "launcher_Metal.png",
+  "Rough": "launcher_Rough.png"
+ },
+ "seconds": 15
+}

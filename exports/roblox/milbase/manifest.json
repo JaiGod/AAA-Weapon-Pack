@@ -1,0 +1,41 @@
+{
+ "name": "milbase",
+ "size_m": [
+  7.41,
+  6.01,
+  3.73
+ ],
+ "parts": {
+  "Gate": 504,
+  "Glow_Glow_Red": 1472,
+  "Supplies": 3552,
+  "Decals": 10836,
+  "Mast": 576,
+  "Glow_Glow_Amber": 232,
+  "Hesco": 13332,
+  "Humvee": 16150,
+  "Turret": 2332,
+  "Glass": 648,
+  "Ground": 180
+ },
+ "glow": {
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ],
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "milbase_Color.png",
+  "Normal": "milbase_Normal.png",
+  "Metal": "milbase_Metal.png",
+  "Rough": "milbase_Rough.png"
+ },
+ "seconds": 25
+}

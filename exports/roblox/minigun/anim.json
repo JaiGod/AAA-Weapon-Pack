@@ -1,0 +1,70 @@
+{
+ "weapon": "minigun",
+ "pivots_world": {
+  "barrels": [
+   0.4935,
+   0.0,
+   0.0
+  ]
+ },
+ "spin": {
+  "barrels": {
+   "axis": 0,
+   "rps": 8,
+   "spinup": 0.35
+  }
+ },
+ "clips": {
+  "fire": {
+   "len": 0.6,
+   "linear": true,
+   "tracks": [
+    [
+     "barrels",
+     "rot",
+     0,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.6,
+       1440
+      ]
+     ]
+    ]
+   ]
+  },
+  "reload": {
+   "len": 2.6,
+   "linear": false,
+   "tracks": [
+    [
+     "gun",
+     "rot",
+     0,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.3,
+       15
+      ],
+      [
+       2.2,
+       15
+      ],
+      [
+       2.5,
+       0
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "units": "metres/degrees, blender axes (X fwd, Y left, Z up)"
+}

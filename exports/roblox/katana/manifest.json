@@ -1,0 +1,36 @@
+{
+ "name": "katana",
+ "size_m": [
+  0.992,
+  0.073,
+  0.117
+ ],
+ "parts": {
+  "Body": 16150,
+  "Decals": 200
+ },
+ "glow": {},
+ "glass": false,
+ "offset": [
+  0.20807,
+  0.0,
+  -0.0395
+ ],
+ "min": [
+  -0.288,
+  -0.03654,
+  -0.0395
+ ],
+ "max": [
+  0.70413,
+  0.03654,
+  0.07738
+ ],
+ "maps": {
+  "Color": "katana_Color.png",
+  "Normal": "katana_Normal.png",
+  "Metal": "katana_Metal.png",
+  "Rough": "katana_Rough.png"
+ },
+ "seconds": 9
+}

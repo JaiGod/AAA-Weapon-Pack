@@ -1,0 +1,52 @@
+{
+ "name": "blackhole",
+ "size_m": [
+  2.5,
+  2.5,
+  2.08
+ ],
+ "parts": {
+  "Glow_Plasma": 1276,
+  "Arms": 5976,
+  "Glow_Glow_Violet": 2412,
+  "Cryo": 3990,
+  "Glow_Glow_Frost": 2916,
+  "Plinth": 614,
+  "Pad": 1084,
+  "Glass": 1824,
+  "Glow_Glow_Amber": 576,
+  "Decals": 7000,
+  "Gimbal": 5184,
+  "Core": 2944
+ },
+ "glow": {
+  "Glow_Plasma": [
+   0.8,
+   0.4,
+   1.0
+  ],
+  "Glow_Glow_Violet": [
+   0.6,
+   0.2,
+   1.0
+  ],
+  "Glow_Glow_Frost": [
+   0.45,
+   0.8,
+   1.0
+  ],
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "blackhole_Color.png",
+  "Normal": "blackhole_Normal.png",
+  "Metal": "blackhole_Metal.png",
+  "Rough": "blackhole_Rough.png"
+ },
+ "seconds": 17
+}

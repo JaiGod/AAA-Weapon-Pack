@@ -1,0 +1,75 @@
+{
+ "name": "plasma_gun",
+ "size_m": [
+  0.995,
+  0.141,
+  0.274
+ ],
+ "parts": {
+  "Glow_Plasma_Glow": 1248,
+  "Glass": 1152,
+  "Body": 16150,
+  "Rings": 16148,
+  "Glow_Coolant": 184,
+  "Glow_Screen": 12,
+  "Glow_Screen_Text": 2968,
+  "Decals": 13928,
+  "Glow_Plasma_Core": 1084,
+  "Glow_PX3_Heat": 24
+ },
+ "glow": {
+  "Glow_Plasma_Glow": [
+   0.6,
+   0.06,
+   1.0
+  ],
+  "Glow_Coolant": [
+   0.12,
+   1.0,
+   0.55
+  ],
+  "Glow_Screen": [
+   0.02,
+   0.1,
+   0.25
+  ],
+  "Glow_Screen_Text": [
+   0.3,
+   0.9,
+   1.0
+  ],
+  "Glow_Plasma_Core": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "Glow_PX3_Heat": [
+   1.0,
+   0.28,
+   0.03
+  ]
+ },
+ "glass": true,
+ "offset": [
+  0.11375,
+  0.0,
+  -0.1005
+ ],
+ "min": [
+  -0.384,
+  -0.0705,
+  -0.1005
+ ],
+ "max": [
+  0.6115,
+  0.0705,
+  0.17312
+ ],
+ "maps": {
+  "Color": "plasma_gun_Color.png",
+  "Normal": "plasma_gun_Normal.png",
+  "Metal": "plasma_gun_Metal.png",
+  "Rough": "plasma_gun_Rough.png"
+ },
+ "seconds": 13
+}

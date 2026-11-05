@@ -1,0 +1,45 @@
+{
+ "name": "tesla",
+ "size_m": [
+  2.219,
+  2.131,
+  2.589
+ ],
+ "parts": {
+  "Glow_Glow_Violet": 332,
+  "Glow_Glow_Cyan": 2892,
+  "Glow_Glow_Amber": 142,
+  "Cabinet": 2764,
+  "Toroid": 3406,
+  "Caps": 6640,
+  "Coil": 16150,
+  "Insulator": 7868,
+  "Pad": 1084,
+  "Decals": 6728
+ },
+ "glow": {
+  "Glow_Glow_Violet": [
+   0.6,
+   0.2,
+   1.0
+  ],
+  "Glow_Glow_Cyan": [
+   0.1,
+   0.85,
+   1.0
+  ],
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ]
+ },
+ "glass": false,
+ "maps": {
+  "Color": "tesla_Color.png",
+  "Normal": "tesla_Normal.png",
+  "Metal": "tesla_Metal.png",
+  "Rough": "tesla_Rough.png"
+ },
+ "seconds": 23
+}

@@ -1,0 +1,34 @@
+{
+ "name": "mortar",
+ "size_m": [
+  2.496,
+  2.599,
+  1.341
+ ],
+ "parts": {
+  "Sandbags": 7560,
+  "Baseplate": 1530,
+  "Bipod": 972,
+  "Ammo": 2424,
+  "Decals": 7956,
+  "Pad": 1084,
+  "Glow_Glow_Red": 12,
+  "Glass": 60,
+  "Tube": 1940
+ },
+ "glow": {
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "mortar_Color.png",
+  "Normal": "mortar_Normal.png",
+  "Metal": "mortar_Metal.png",
+  "Rough": "mortar_Rough.png"
+ },
+ "seconds": 17
+}

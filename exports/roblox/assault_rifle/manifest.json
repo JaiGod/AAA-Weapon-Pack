@@ -1,0 +1,41 @@
+{
+ "name": "assault_rifle",
+ "size_m": [
+  0.904,
+  0.073,
+  0.301
+ ],
+ "parts": {
+  "Body": 16023,
+  "Bolt": 404,
+  "Charge": 260,
+  "Mag": 3236,
+  "Trigger": 348,
+  "Glass": 124,
+  "Decals": 13240
+ },
+ "glow": {},
+ "glass": true,
+ "offset": [
+  0.093,
+  -0.01275,
+  -0.201
+ ],
+ "min": [
+  -0.359,
+  -0.049,
+  -0.201
+ ],
+ "max": [
+  0.545,
+  0.0235,
+  0.1
+ ],
+ "maps": {
+  "Color": "assault_rifle_Color.png",
+  "Normal": "assault_rifle_Normal.png",
+  "Metal": "assault_rifle_Metal.png",
+  "Rough": "assault_rifle_Rough.png"
+ },
+ "seconds": 23
+}

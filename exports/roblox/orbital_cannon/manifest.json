@@ -1,0 +1,52 @@
+{
+ "name": "orbital_cannon",
+ "size_m": [
+  2.125,
+  3.37,
+  1.269
+ ],
+ "parts": {
+  "Dish": 3212,
+  "Array": 3208,
+  "Glow_OX1_Energy": 4400,
+  "Body": 16150,
+  "Glow_OX1_Laser_Core": 252,
+  "Glass": 596,
+  "Decals": 6172
+ },
+ "glow": {
+  "Glow_OX1_Energy": [
+   1.0,
+   0.5,
+   0.12
+  ],
+  "Glow_OX1_Laser_Core": [
+   1.0,
+   0.42,
+   0.1
+  ]
+ },
+ "glass": true,
+ "offset": [
+  0.1595,
+  0.0,
+  -0.63
+ ],
+ "min": [
+  -0.903,
+  -1.685,
+  -0.63
+ ],
+ "max": [
+  1.222,
+  1.685,
+  0.63928
+ ],
+ "maps": {
+  "Color": "orbital_cannon_Color.png",
+  "Normal": "orbital_cannon_Normal.png",
+  "Metal": "orbital_cannon_Metal.png",
+  "Rough": "orbital_cannon_Rough.png"
+ },
+ "seconds": 17
+}

@@ -1,0 +1,33 @@
+{
+ "name": "artillery",
+ "size_m": [
+  7.222,
+  4.071,
+  3.02
+ ],
+ "parts": {
+  "Carriage": 3596,
+  "Ammo": 5728,
+  "Glow_Glow_Red": 192,
+  "Gun": 4936,
+  "Glass": 60,
+  "Decals": 2016,
+  "Pad": 1084,
+  "Trails": 1480
+ },
+ "glow": {
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "artillery_Color.png",
+  "Normal": "artillery_Normal.png",
+  "Metal": "artillery_Metal.png",
+  "Rough": "artillery_Rough.png"
+ },
+ "seconds": 15
+}

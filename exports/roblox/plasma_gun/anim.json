@@ -1,0 +1,104 @@
+{
+ "weapon": "plasma_gun",
+ "pivots_world": {
+  "rings": [
+   0.23475,
+   0.0,
+   0.055
+  ]
+ },
+ "spin": {
+  "rings": {
+   "axis": 0,
+   "rps": 1.5,
+   "spinup": 0.6
+  }
+ },
+ "clips": {
+  "fire": {
+   "len": 0.45,
+   "linear": true,
+   "tracks": [
+    [
+     "rings",
+     "rot",
+     0,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.45,
+       240
+      ]
+     ]
+    ],
+    [
+     "gun",
+     "rot",
+     1,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.05,
+       -5
+      ],
+      [
+       0.35,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "reload": {
+   "len": 2.2,
+   "linear": false,
+   "tracks": [
+    [
+     "gun",
+     "rot",
+     0,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.25,
+       18
+      ],
+      [
+       1.8,
+       18
+      ],
+      [
+       2.1,
+       0
+      ]
+     ]
+    ],
+    [
+     "rings",
+     "rot",
+     0,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       2.2,
+       -720
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "units": "metres/degrees, blender axes (X fwd, Y left, Z up)"
+}

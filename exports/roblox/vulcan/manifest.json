@@ -1,0 +1,37 @@
+{
+ "name": "vulcan",
+ "size_m": [
+  3.34,
+  2.5,
+  2.2
+ ],
+ "parts": {
+  "Gun": 4654,
+  "Glow_Glow_Amber": 256,
+  "Pedestal": 5344,
+  "Pad": 1084,
+  "Glow_Glow_Red": 12,
+  "Radome": 1394,
+  "Decals": 1032
+ },
+ "glow": {
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": false,
+ "maps": {
+  "Color": "vulcan_Color.png",
+  "Normal": "vulcan_Normal.png",
+  "Metal": "vulcan_Metal.png",
+  "Rough": "vulcan_Rough.png"
+ },
+ "seconds": 13
+}

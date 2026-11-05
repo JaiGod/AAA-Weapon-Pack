@@ -1,0 +1,43 @@
+{
+ "name": "orbital",
+ "size_m": [
+  3.358,
+  2.962,
+  3.148
+ ],
+ "parts": {
+  "Mount": 9236,
+  "Glow_Glow_Violet": 2040,
+  "Bunker": 2208,
+  "Decals": 5980,
+  "Dish": 16766,
+  "Glow_Plasma": 240,
+  "Pad": 1084,
+  "Glow_Glow_Red": 60
+ },
+ "glow": {
+  "Glow_Glow_Violet": [
+   0.6,
+   0.2,
+   1.0
+  ],
+  "Glow_Plasma": [
+   0.8,
+   0.4,
+   1.0
+  ],
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": false,
+ "maps": {
+  "Color": "orbital_Color.png",
+  "Normal": "orbital_Normal.png",
+  "Metal": "orbital_Metal.png",
+  "Rough": "orbital_Rough.png"
+ },
+ "seconds": 14
+}

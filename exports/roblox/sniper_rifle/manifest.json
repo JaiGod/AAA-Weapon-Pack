@@ -1,0 +1,41 @@
+{
+ "name": "sniper_rifle",
+ "size_m": [
+  1.272,
+  0.113,
+  0.248
+ ],
+ "parts": {
+  "Bolt": 3296,
+  "Mag": 440,
+  "Body": 16150,
+  "Decals": 16150,
+  "Glass": 344,
+  "Scope": 16256,
+  "Trigger": 296
+ },
+ "glow": {},
+ "glass": true,
+ "offset": [
+  0.164,
+  -0.02782,
+  -0.142
+ ],
+ "min": [
+  -0.472,
+  -0.08435,
+  -0.142
+ ],
+ "max": [
+  0.8,
+  0.0287,
+  0.1064
+ ],
+ "maps": {
+  "Color": "sniper_rifle_Color.png",
+  "Normal": "sniper_rifle_Normal.png",
+  "Metal": "sniper_rifle_Metal.png",
+  "Rough": "sniper_rifle_Rough.png"
+ },
+ "seconds": 24
+}

@@ -1,0 +1,54 @@
+{
+ "name": "sentry",
+ "size_m": [
+  2.379,
+  2.646,
+  1.532
+ ],
+ "parts": {
+  "Ammo": 4196,
+  "Decals": 10152,
+  "Sensor": 2652,
+  "Glow_Glow_Red": 68,
+  "Tripod": 6160,
+  "Gun": 12676,
+  "Sandbags": 5616,
+  "Glow_Glow_Amber": 160,
+  "Brass": 9920,
+  "Glow_Glow_Cyan": 620,
+  "Turret": 6352,
+  "Pad": 1084,
+  "Glass": 136,
+  "Glow_LED_Green": 36
+ },
+ "glow": {
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ],
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "Glow_Glow_Cyan": [
+   0.1,
+   0.85,
+   1.0
+  ],
+  "Glow_LED_Green": [
+   0.2,
+   1.0,
+   0.35
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "sentry_Color.png",
+  "Normal": "sentry_Normal.png",
+  "Metal": "sentry_Metal.png",
+  "Rough": "sentry_Rough.png"
+ },
+ "seconds": 24
+}

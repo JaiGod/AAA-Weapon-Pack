@@ -696,4 +696,4 @@ python tools/pipeline.py build render group export process turntable
 
 Code in `tools/` is MIT licensed. 3D models, textures and renders are released under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) &mdash; free to use with credit to **Jaineil Rana / Jaking Company**. All weapon names, brands and markings are fictional.
 
-<p align="center"><sub>A <b>Jaking Company</b> production &middot; made by <a href="https://github.com/jaineil32624">Jaineil Rana</a></sub></p>
+<p align="center"><sub>A <b>Jaking Company</b> production &middot; made by <a href="https://github.com/SuperCoolJai">Jaineil Rana</a></sub></p>

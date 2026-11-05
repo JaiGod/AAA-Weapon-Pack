@@ -1,0 +1,53 @@
+{
+ "name": "shotgun",
+ "size_m": [
+  1.108,
+  0.09,
+  0.208
+ ],
+ "parts": {
+  "Body": 16150,
+  "Bolt": 108,
+  "Pump": 4136,
+  "Shell": 472,
+  "Glow_FiberOptic_Green": 44,
+  "Decals": 14816,
+  "Glow_Safety_Red": 68,
+  "Trigger": 348
+ },
+ "glow": {
+  "Glow_FiberOptic_Green": [
+   0.15,
+   1.0,
+   0.25
+  ],
+  "Glow_Safety_Red": [
+   1.0,
+   0.05,
+   0.02
+  ]
+ },
+ "glass": false,
+ "offset": [
+  0.11801,
+  0.0,
+  -0.11674
+ ],
+ "min": [
+  -0.43599,
+  -0.0448,
+  -0.11674
+ ],
+ "max": [
+  0.672,
+  0.0448,
+  0.0914
+ ],
+ "maps": {
+  "Color": "shotgun_Color.png",
+  "Normal": "shotgun_Normal.png",
+  "Metal": "shotgun_Metal.png",
+  "Rough": "shotgun_Rough.png"
+ },
+ "seconds": 25
+}

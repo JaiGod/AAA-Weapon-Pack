@@ -1,0 +1,27 @@
+{
+ "name": "siege",
+ "size_m": [
+  5.028,
+  4.565,
+  2.702
+ ],
+ "parts": {
+  "Ammo": 2640,
+  "Arm": 2084,
+  "Sling": 1684,
+  "Frame": 6816,
+  "Counterweight": 4356,
+  "Ground": 276,
+  "Decals": 1320,
+  "Winch": 1980
+ },
+ "glow": {},
+ "glass": false,
+ "maps": {
+  "Color": "siege_Color.png",
+  "Normal": "siege_Normal.png",
+  "Metal": "siege_Metal.png",
+  "Rough": "siege_Rough.png"
+ },
+ "seconds": 18
+}

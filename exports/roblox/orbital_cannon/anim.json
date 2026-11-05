@@ -1,0 +1,81 @@
+{
+ "weapon": "orbital_cannon",
+ "pivots_world": {
+  "dish": [
+   -0.2615,
+   0.0,
+   0.43214
+  ]
+ },
+ "spin": {
+  "dish": {
+   "axis": 2,
+   "rps": 0.25,
+   "spinup": 1
+  }
+ },
+ "clips": {
+  "fire": {
+   "len": 1.2,
+   "linear": false,
+   "tracks": [
+    [
+     "dish",
+     "rot",
+     2,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       1.2,
+       120
+      ]
+     ]
+    ],
+    [
+     "gun",
+     "loc",
+     0,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.06,
+       -0.12
+      ],
+      [
+       0.8,
+       0
+      ]
+     ]
+    ]
+   ]
+  },
+  "reload": {
+   "len": 2.0,
+   "linear": false,
+   "tracks": [
+    [
+     "dish",
+     "rot",
+     2,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       2.0,
+       -360
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "units": "metres/degrees, blender axes (X fwd, Y left, Z up)"
+}

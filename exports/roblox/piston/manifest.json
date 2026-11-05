@@ -1,0 +1,41 @@
+{
+ "name": "piston",
+ "size_m": [
+  3.184,
+  2.408,
+  1.56
+ ],
+ "parts": {
+  "Cannon": 7576,
+  "Decals": 4988,
+  "Base": 7492,
+  "Engine": 16150,
+  "Brass": 2480,
+  "Exhaust": 5260,
+  "Glow_Glow_Amber": 440,
+  "Flywheel": 2944,
+  "Valves": 8760,
+  "Pad": 1084,
+  "Glow_Glow_Red": 24
+ },
+ "glow": {
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": false,
+ "maps": {
+  "Color": "piston_Color.png",
+  "Normal": "piston_Normal.png",
+  "Metal": "piston_Metal.png",
+  "Rough": "piston_Rough.png"
+ },
+ "seconds": 23
+}

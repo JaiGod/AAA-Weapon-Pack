@@ -1,0 +1,51 @@
+{
+ "name": "minigun",
+ "size_m": [
+  1.004,
+  0.369,
+  0.426
+ ],
+ "parts": {
+  "Body": 16150,
+  "Barrels": 16150,
+  "Glow_Button_Red": 372,
+  "Belt": 7860,
+  "Decals": 16150,
+  "Glow_LED_Green": 60
+ },
+ "glow": {
+  "Glow_Button_Red": [
+   1.0,
+   0.04,
+   0.02
+  ],
+  "Glow_LED_Green": [
+   0.1,
+   1.0,
+   0.2
+  ]
+ },
+ "glass": false,
+ "offset": [
+  0.27983,
+  0.07332,
+  -0.29
+ ],
+ "min": [
+  -0.22235,
+  -0.11142,
+  -0.29
+ ],
+ "max": [
+  0.782,
+  0.25806,
+  0.13647
+ ],
+ "maps": {
+  "Color": "minigun_Color.png",
+  "Normal": "minigun_Normal.png",
+  "Metal": "minigun_Metal.png",
+  "Rough": "minigun_Rough.png"
+ },
+ "seconds": 18
+}

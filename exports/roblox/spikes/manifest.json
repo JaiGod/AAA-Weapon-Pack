@@ -1,0 +1,31 @@
+{
+ "name": "spikes",
+ "size_m": [
+  2.4,
+  1.9,
+  0.36
+ ],
+ "parts": {
+  "Road": 120,
+  "Frame": 6824,
+  "Hydraulics": 2960,
+  "Glow_Glow_Amber": 472,
+  "Decals": 5116,
+  "Spikes": 5390
+ },
+ "glow": {
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ]
+ },
+ "glass": false,
+ "maps": {
+  "Color": "spikes_Color.png",
+  "Normal": "spikes_Normal.png",
+  "Metal": "spikes_Metal.png",
+  "Rough": "spikes_Rough.png"
+ },
+ "seconds": 14
+}

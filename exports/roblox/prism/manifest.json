@@ -1,0 +1,49 @@
+{
+ "name": "prism",
+ "size_m": [
+  2.469,
+  2.039,
+  2.04
+ ],
+ "parts": {
+  "Pedestal": 866,
+  "Glow_Plasma": 220,
+  "Glass": 24,
+  "Fins": 1176,
+  "Glow_Glow_Fire": 48,
+  "Glow_Glow_Cyan": 1308,
+  "Glow_Glow_Violet": 624,
+  "Pad": 1084,
+  "Decals": 5228
+ },
+ "glow": {
+  "Glow_Plasma": [
+   0.8,
+   0.4,
+   1.0
+  ],
+  "Glow_Glow_Fire": [
+   1.0,
+   0.3,
+   0.05
+  ],
+  "Glow_Glow_Cyan": [
+   0.1,
+   0.85,
+   1.0
+  ],
+  "Glow_Glow_Violet": [
+   0.6,
+   0.2,
+   1.0
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "prism_Color.png",
+  "Normal": "prism_Normal.png",
+  "Metal": "prism_Metal.png",
+  "Rough": "prism_Rough.png"
+ },
+ "seconds": 11
+}

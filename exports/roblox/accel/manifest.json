@@ -1,0 +1,46 @@
+{
+ "name": "accel",
+ "size_m": [
+  5.07,
+  2.778,
+  1.232
+ ],
+ "parts": {
+  "Glow_Glow_Violet": 428,
+  "Magnets": 7844,
+  "Base": 2732,
+  "Decals": 2876,
+  "Feeds": 6168,
+  "Chamber": 952,
+  "Glow_Plasma": 124,
+  "Glass": 264,
+  "Glow_Glow_Cyan": 2048,
+  "Pad": 1084,
+  "Muzzle": 476
+ },
+ "glow": {
+  "Glow_Glow_Violet": [
+   0.6,
+   0.2,
+   1.0
+  ],
+  "Glow_Plasma": [
+   0.8,
+   0.4,
+   1.0
+  ],
+  "Glow_Glow_Cyan": [
+   0.1,
+   0.85,
+   1.0
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "accel_Color.png",
+  "Normal": "accel_Normal.png",
+  "Metal": "accel_Metal.png",
+  "Rough": "accel_Rough.png"
+ },
+ "seconds": 17
+}

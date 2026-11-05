@@ -1,0 +1,42 @@
+{
+ "name": "supply",
+ "size_m": [
+  2.6,
+  2.0,
+  1.699
+ ],
+ "parts": {
+  "Stock": 2144,
+  "Glow_Glow_Amber": 396,
+  "Counter": 972,
+  "Ground": 108,
+  "Stall": 572,
+  "Glow_Glow_Toxic": 12,
+  "Glow_Glow_Red": 1132
+ },
+ "glow": {
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ],
+  "Glow_Glow_Toxic": [
+   0.35,
+   1.0,
+   0.1
+  ],
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": false,
+ "maps": {
+  "Color": "supply_Color.png",
+  "Normal": "supply_Normal.png",
+  "Metal": "supply_Metal.png",
+  "Rough": "supply_Rough.png"
+ },
+ "seconds": 12
+}

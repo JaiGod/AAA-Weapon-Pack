@@ -1,0 +1,43 @@
+{
+ "name": "sonic",
+ "size_m": [
+  2.131,
+  2.131,
+  2.0
+ ],
+ "parts": {
+  "Amp": 2216,
+  "Glow_Glow_Cyan": 636,
+  "Glow_Glow_Red": 12,
+  "Head": 16150,
+  "Pedestal": 5900,
+  "Pad": 1084,
+  "Decals": 7508,
+  "Glow_Glow_Shock": 2304
+ },
+ "glow": {
+  "Glow_Glow_Cyan": [
+   0.1,
+   0.85,
+   1.0
+  ],
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ],
+  "Glow_Glow_Shock": [
+   0.2,
+   0.75,
+   1.0
+  ]
+ },
+ "glass": false,
+ "maps": {
+  "Color": "sonic_Color.png",
+  "Normal": "sonic_Normal.png",
+  "Metal": "sonic_Metal.png",
+  "Rough": "sonic_Rough.png"
+ },
+ "seconds": 14
+}

@@ -1,0 +1,34 @@
+{
+ "name": "scrapyard",
+ "size_m": [
+  4.698,
+  3.864,
+  2.722
+ ],
+ "parts": {
+  "Baler": 944,
+  "Crane": 1540,
+  "Glass": 108,
+  "Heap": 5912,
+  "Fence": 3600,
+  "Ground": 108,
+  "Glow_Glow_Amber": 320,
+  "Sign": 180,
+  "Decals": 4032
+ },
+ "glow": {
+  "Glow_Glow_Amber": [
+   1.0,
+   0.55,
+   0.12
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "scrapyard_Color.png",
+  "Normal": "scrapyard_Normal.png",
+  "Metal": "scrapyard_Metal.png",
+  "Rough": "scrapyard_Rough.png"
+ },
+ "seconds": 16
+}

@@ -1,0 +1,56 @@
+{
+ "weapon": "katana",
+ "pivots_world": {},
+ "spin": {},
+ "clips": {
+  "fire": {
+   "len": 0.6,
+   "linear": false,
+   "tracks": [
+    [
+     "gun",
+     "rot",
+     1,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.15,
+       -60
+      ],
+      [
+       0.35,
+       70
+      ],
+      [
+       0.6,
+       0
+      ]
+     ]
+    ],
+    [
+     "gun",
+     "rot",
+     2,
+     [
+      [
+       0,
+       0
+      ],
+      [
+       0.35,
+       -25
+      ],
+      [
+       0.6,
+       0
+      ]
+     ]
+    ]
+   ]
+  }
+ },
+ "units": "metres/degrees, blender axes (X fwd, Y left, Z up)"
+}

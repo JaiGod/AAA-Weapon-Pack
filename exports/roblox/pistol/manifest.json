@@ -1,0 +1,46 @@
+{
+ "name": "pistol",
+ "size_m": [
+  0.205,
+  0.027,
+  0.157
+ ],
+ "parts": {
+  "Mag": 360,
+  "Slide": 12190,
+  "Glow_Tritium_Green__Slide": 132,
+  "Trigger": 440,
+  "Body": 4252,
+  "Decals": 2732
+ },
+ "glow": {
+  "Glow_Tritium_Green__Slide": [
+   0.3,
+   1.0,
+   0.25
+  ]
+ },
+ "glass": false,
+ "offset": [
+  0.01298,
+  0.00023,
+  -0.1094
+ ],
+ "min": [
+  -0.08953,
+  -0.01335,
+  -0.1094
+ ],
+ "max": [
+  0.1155,
+  0.0138,
+  0.0472
+ ],
+ "maps": {
+  "Color": "pistol_Color.png",
+  "Normal": "pistol_Normal.png",
+  "Metal": "pistol_Metal.png",
+  "Rough": "pistol_Rough.png"
+ },
+ "seconds": 22
+}

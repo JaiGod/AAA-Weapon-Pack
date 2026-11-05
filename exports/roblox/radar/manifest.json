@@ -1,0 +1,39 @@
+{
+ "name": "radar",
+ "size_m": [
+  2.778,
+  2.778,
+  2.216
+ ],
+ "parts": {
+  "Shelter": 1556,
+  "Glow_Glow_Cyan": 12,
+  "Mast": 2372,
+  "Drone": 2232,
+  "Glass": 60,
+  "Glow_Glow_Red": 100,
+  "Power": 940,
+  "Pad": 1084,
+  "Decals": 3132
+ },
+ "glow": {
+  "Glow_Glow_Cyan": [
+   0.1,
+   0.85,
+   1.0
+  ],
+  "Glow_Glow_Red": [
+   1.0,
+   0.08,
+   0.05
+  ]
+ },
+ "glass": true,
+ "maps": {
+  "Color": "radar_Color.png",
+  "Normal": "radar_Normal.png",
+  "Metal": "radar_Metal.png",
+  "Rough": "radar_Rough.png"
+ },
+ "seconds": 15
+}
