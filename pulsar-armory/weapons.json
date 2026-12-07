@@ -1,0 +1,138 @@
+[
+ {
+  "slug": "pulsar-mk9",
+  "name": "Pulsar_MK9",
+  "file": "PULSAR_MK9_EnergyRifle",
+  "title": "PULSAR MK-IX",
+  "cls": "Energy assault rifle",
+  "anim": "reactor rings, vent louvres, gear train, actuator, hologram",
+  "muzzle_y": 0.066,
+  "parts": 159,
+  "tris": 59454,
+  "tex": 4096,
+  "renders": [
+   "01_left_profile.png",
+   "02_right_profile.png",
+   "03_front_perspective.png",
+   "04_rear_perspective.png",
+   "05_hero.png",
+   "05_hero_christmas.png",
+   "05_hero_crimson.png",
+   "05_hero_halloween.png"
+  ]
+ },
+ {
+  "slug": "nova-p7",
+  "name": "Nova_P7",
+  "file": "NOVA_P7_EnergyPistol",
+  "title": "NOVA P-7",
+  "cls": "Energy sidearm",
+  "anim": "reactor rings, hologram",
+  "muzzle_y": 0.044,
+  "parts": 56,
+  "tris": 21864,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png"
+  ]
+ },
+ {
+  "slug": "strix-s9",
+  "name": "Strix_S9",
+  "file": "STRIX_S9_EnergySMG",
+  "title": "STRIX S-9",
+  "cls": "Compact energy SMG",
+  "anim": "reactor rings, hologram",
+  "muzzle_y": 0.05,
+  "parts": 61,
+  "tris": 29916,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png"
+  ]
+ },
+ {
+  "slug": "hammer-sg8",
+  "name": "Hammer_SG8",
+  "file": "HAMMER_SG8_ScatterShotgun",
+  "title": "HAMMER SG-8",
+  "cls": "Triple-emitter scatter shotgun",
+  "anim": "pump fore-end, reactor rings, hologram",
+  "muzzle_y": 0.058,
+  "parts": 73,
+  "tris": 32064,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png"
+  ]
+ },
+ {
+  "slug": "lance-r12",
+  "name": "Lance_R12",
+  "file": "LANCE_R12_RailSniper",
+  "title": "LANCE R-12",
+  "cls": "Long-range rail rifle",
+  "anim": "reactor rings, vent louvres, hologram",
+  "muzzle_y": 0.048,
+  "parts": 104,
+  "tris": 41734,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png"
+  ]
+ },
+ {
+  "slug": "titan-rl4",
+  "name": "Titan_RL4",
+  "file": "TITAN_RL4_RocketLauncher",
+  "title": "TITAN RL-4",
+  "cls": "Plasma rocket launcher",
+  "anim": "hologram, energy pulses",
+  "muzzle_y": 0.07,
+  "parts": 59,
+  "tris": 31400,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png",
+   "05_hero_halloween.png"
+  ]
+ },
+ {
+  "slug": "vortex-m6",
+  "name": "Vortex_M6",
+  "file": "VORTEX_M6_RotaryMinigun",
+  "title": "VORTEX M-6",
+  "cls": "Rotary plasma minigun",
+  "anim": "spinning barrel cluster, reactor rings, hologram",
+  "muzzle_y": 0.06,
+  "parts": 47,
+  "tris": 24584,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png",
+   "05_hero_christmas.png"
+  ]
+ },
+ {
+  "slug": "zenith-oc1",
+  "name": "Zenith_OC1",
+  "file": "ZENITH_OC1_OrbitalCannon",
+  "title": "ZENITH OC-1",
+  "cls": "Orbital strike cannon satellite",
+  "anim": "reactor rings, hologram",
+  "muzzle_y": 0.0,
+  "parts": 64,
+  "tris": 20452,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png"
+  ]
+ }
+]

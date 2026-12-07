@@ -11,9 +11,22 @@ from math import radians as rad, pi, sin, cos
 from mathutils import Vector, Matrix
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-ROOT = os.path.dirname(HERE)
-BLEND = os.path.join(ROOT, "blender", "PULSAR_MK9_EnergyRifle.blend")
-HOLO_PNG = os.path.join(ROOT, "textures", "T_Pulsar_HoloAmmo.png")
+ROOT = os.environ.get("JK_ROOT") or os.path.join(os.path.dirname(HERE), "pulsar-mk9")
+SKINS = {   # colourways: armour, frame, accent metal, glow, hot core
+    "arctic":  dict(ceramic=(0.84, 0.86, 0.88), graphite=(0.040, 0.044, 0.052), alu=(0.72, 0.74, 0.77), glow=(0.0, 0.42, 1.0), core=(0.22, 0.72, 1.0)),
+    "crimson": dict(ceramic=(0.022, 0.022, 0.026), graphite=(0.090, 0.092, 0.100), alu=(0.50, 0.51, 0.53), glow=(1.0, 0.045, 0.02), core=(1.0, 0.30, 0.12)),
+    "desert":  dict(ceramic=(0.52, 0.39, 0.23), graphite=(0.060, 0.052, 0.042), alu=(0.62, 0.58, 0.50), glow=(1.0, 0.36, 0.02), core=(1.0, 0.62, 0.18)),
+    "toxic":   dict(ceramic=(0.115, 0.165, 0.075), graphite=(0.030, 0.034, 0.030), alu=(0.55, 0.58, 0.52), glow=(0.22, 1.0, 0.03), core=(0.60, 1.0, 0.25)),
+    "royal":   dict(ceramic=(0.17, 0.035, 0.36), graphite=(0.035, 0.030, 0.050), alu=(0.90, 0.63, 0.22), glow=(1.0, 0.06, 0.62), core=(1.0, 0.45, 0.85)),
+    "christmas": dict(ceramic=(0.50, 0.015, 0.025), graphite=(0.015, 0.13, 0.045), alu=(0.95, 0.70, 0.25), glow=(1.0, 0.72, 0.30), core=(1.0, 0.90, 0.60)),
+    "halloween": dict(ceramic=(0.85, 0.24, 0.008), graphite=(0.020, 0.018, 0.026), alu=(0.30, 0.13, 0.46), glow=(0.50, 0.06, 1.0), core=(0.50, 1.0, 0.10)),
+    "solar":   dict(ceramic=(0.80, 0.21, 0.025), graphite=(0.030, 0.045, 0.075), alu=(0.75, 0.77, 0.80), glow=(0.0, 0.85, 0.75), core=(0.40, 1.0, 0.90)),
+}
+SKIN = os.environ.get("JK_SKIN") or "arctic"
+SK = SKINS[SKIN]
+SFX = "" if SKIN == "arctic" else "_" + SKIN.capitalize()
+BLEND = os.path.join(ROOT, "blender", "PULSAR_MK9_EnergyRifle%s.blend" % SFX)
+HOLO_PNG = os.path.join(ROOT, "textures", "T_Pulsar_MK9_HoloAmmo%s.png" % SFX)
 
 bpy.ops.wm.read_factory_settings(use_empty=True)
 scene = bpy.context.scene
@@ -37,13 +50,17 @@ for n in ["01_Receiver", "02_ArmorPlates", "03_SkeletalFrame", "04_Emitter", "05
 # ----------------------------------------------------------------------------
 # materials: procedural PBR (Cycles) with named OUT_* reroutes used by the baker
 # ----------------------------------------------------------------------------
-CYAN = (0.0, 0.42, 1.0, 1.0)
+CYAN = (*SK["glow"], 1.0)
 PARAM = {
     "ceramic":  dict(base=(0.84, 0.86, 0.88), rough=0.27, metal=0.0, coat=0.6, wear=(0.42, 0.44, 0.47), wear_amt=1.0, bump=0.02),
     "graphite": dict(base=(0.040, 0.044, 0.052), rough=0.40, metal=0.90, coat=0.0, wear=(0.55, 0.57, 0.62), wear_amt=1.0, bump=0.05),
     "alu":      dict(base=(0.72, 0.74, 0.77), rough=0.32, metal=1.0, coat=0.0, wear=(0.85, 0.86, 0.88), wear_amt=0.4, bump=0.10, brushed=True),
     "rubber":   dict(base=(0.018, 0.019, 0.021), rough=0.82, metal=0.0, coat=0.0, wear=(0.06, 0.06, 0.065), wear_amt=0.6, bump=0.25),
 }
+for _k in ("ceramic", "graphite", "alu"):
+    PARAM[_k]["base"] = SK[_k]
+if SKIN != "arctic":
+    PARAM["ceramic"]["wear"] = (0.50, 0.50, 0.52); PARAM["ceramic"]["rough"] = 0.34
 MAT, SIMPLE = {}, {}
 
 def _nodes(mat):
@@ -100,6 +117,16 @@ def mat_surface(key):
     vr = N.new("ShaderNodeValToRGB")
     vr.color_ramp.elements[0].color = (0.86, 0.86, 0.86, 1); vr.color_ramp.elements[1].color = (1.08, 1.08, 1.08, 1)
     L.new(big.outputs["Fac"], vr.inputs[0]); L.new(vr.outputs[0], var.inputs[2])
+    if key == "ceramic" and SKIN in ("christmas", "halloween"):     # candy-cane / hazard stripes painted on the armour
+        wv = N.new("ShaderNodeTexWave"); wv.wave_type = 'BANDS'; wv.bands_direction = 'DIAGONAL'
+        wv.inputs["Scale"].default_value = 9.0 if SKIN == "christmas" else 5.0; wv.inputs["Distortion"].default_value = 0.0
+        L.new(tc.outputs["Object"], wv.inputs["Vector"])
+        sr = N.new("ShaderNodeValToRGB"); sr.color_ramp.interpolation = 'CONSTANT'
+        sr.color_ramp.elements[1].position = 0.66 if SKIN == "christmas" else 0.80
+        L.new(wv.outputs["Fac"], sr.inputs[0])
+        pm = N.new("ShaderNodeMixRGB"); pm.inputs[1].default_value = (*p["base"], 1)
+        pm.inputs[2].default_value = (0.86, 0.86, 0.84, 1) if SKIN == "christmas" else (0.012, 0.010, 0.014, 1)
+        L.new(sr.outputs[0], pm.inputs[0]); L.new(pm.outputs[0], var.inputs[1])
     col = N.new("ShaderNodeMixRGB"); col.inputs[2].default_value = (*p["wear"], 1)
     L.new(wear2.outputs[0], col.inputs[0]); L.new(var.outputs[0], col.inputs[1])
     # roughness: base + grain, shinier/rougher where worn
@@ -172,7 +199,8 @@ def make_holo_texture(path):
     W, H = 1024, 640
     im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
     d = ImageDraw.Draw(im)
-    c = (60, 220, 255, 255); dim = (40, 170, 255, 150); faint = (30, 140, 255, 60)
+    g = [int(255 * min(1.0, 0.25 + 0.9 * v ** 0.45)) for v in SK["glow"]]
+    c = (*g, 255); dim = (*g, 150); faint = (*g, 60)
 
     def font(sz):
         for f in ["/usr/share/fonts/truetype/dejavu/DejaVuSansMono-Bold.ttf",
@@ -181,7 +209,7 @@ def make_holo_texture(path):
                 return ImageFont.truetype(f, sz)
         return ImageFont.load_default()
     for y in range(0, H, 6):                       # scan lines
-        d.line([(0, y), (W, y)], fill=(20, 120, 255, 26), width=2)
+        d.line([(0, y), (W, y)], fill=(*g, 26), width=2)
     d.rounded_rectangle([8, 8, W - 8, H - 8], radius=26, outline=dim, width=4)
     for (x0, y0, dx, dy) in [(8, 8, 1, 1), (W - 8, 8, -1, 1), (8, H - 8, 1, -1), (W - 8, H - 8, -1, -1)]:
         d.line([(x0, y0 + dy * 70), (x0, y0), (x0 + dx * 70, y0)], fill=c, width=10)
@@ -271,15 +299,15 @@ except ImportError:      # Blender's bundled Python has no PIL: draw a simpler r
 for k in PARAM:
     MAT[k] = mat_surface(k)
 MAT["cyan"] = mat_emissive("cyan", CYAN, 3.2, pulse=True)
-MAT["core"] = mat_emissive("core", (0.22, 0.72, 1.0, 1.0), 8.0, pulse=False)
+MAT["core"] = mat_emissive("core", (*SK["core"], 1.0), 8.0, pulse=False)
 MAT["glass"] = mat_glass()
 MAT["holo"] = mat_holo(HOLO_PNG)
-simple("ceramic", (0.84, 0.86, 0.88), 0.0, 0.27)
-simple("graphite", (0.040, 0.044, 0.052), 0.9, 0.40)
-simple("alu", (0.72, 0.74, 0.77), 1.0, 0.32)
+simple("ceramic", SK["ceramic"], 0.0, PARAM["ceramic"]["rough"])
+simple("graphite", SK["graphite"], 0.9, 0.40)
+simple("alu", SK["alu"], 1.0, 0.32)
 simple("rubber", (0.018, 0.019, 0.021), 0.0, 0.82)
 simple("cyan", (0.0, 0.02, 0.04), 0.0, 0.3, emit=CYAN[:3], estr=6.0)
-simple("core", (0.0, 0.02, 0.04), 0.0, 0.3, emit=(0.30, 0.80, 1.0), estr=10.0)
+simple("core", (0.0, 0.02, 0.04), 0.0, 0.3, emit=SK["core"], estr=10.0)
 simple("glass", (0.75, 0.93, 1.0), 0.0, 0.05, alpha=0.18)
 simple("holo", (0, 0, 0), 0.0, 1.0, emit=(1, 1, 1), estr=3.0, tex=bpy.data.images[os.path.basename(HOLO_PNG)])
 

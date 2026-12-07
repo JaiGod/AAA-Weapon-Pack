@@ -1,14 +1,15 @@
 """Game-mesh build, 4K PBR bake and exports for the PULSAR MK-IX.
-usage: python bake_export.py <model.blend> [texture_size]
+usage: python bake_export.py <weapon/blender/model.blend> [texture_size] [Name]
 Outputs: textures/T_Pulsar_*.png, export/*.fbx, export/*.glb, blender/PULSAR_MK9_GameMesh_Baked.blend
 """
 import bpy, bmesh, os, sys, time
 from math import radians as rad
 
-HERE = os.path.dirname(os.path.abspath(__file__)); ROOT = os.path.dirname(HERE)
 args = [a for a in sys.argv[1:] if not a.endswith("bake_export.py")]
-SRC = args[0] if args else os.path.join(ROOT, "blender", "PULSAR_MK9_EnergyRifle.blend")
+SRC = args[0]
 SIZE = int(args[1]) if len(args) > 1 else 4096
+NAME = args[2] if len(args) > 2 else "Pulsar_MK9"
+ROOT = os.environ.get("JK_ROOT") or os.path.dirname(os.path.dirname(os.path.abspath(SRC)))
 TEX = os.path.join(ROOT, "textures"); EXP = os.path.join(ROOT, "export")
 os.makedirs(TEX, exist_ok=True); os.makedirs(EXP, exist_ok=True)
 t0 = time.time()
@@ -40,11 +41,11 @@ for o in parts:
     orig[o.name] = o.data.materials[0]
     o.data.materials[0] = SIMPLE[o["mat"]]
 select_only(parts)
-bpy.ops.export_scene.gltf(filepath=os.path.join(EXP, "PULSAR_MK9_Modular.glb"), export_format='GLB', use_selection=True,
+bpy.ops.export_scene.gltf(filepath=os.path.join(EXP, NAME.upper() + "_Modular.glb"), export_format='GLB', use_selection=True,
                           export_apply=True, export_animations=True, export_animation_mode='SCENE', export_yup=True,
                           export_extras=False, export_image_format='AUTO')
 log("modular GLB done")
-bpy.ops.export_scene.fbx(filepath=os.path.join(EXP, "PULSAR_MK9_Modular.fbx"), use_selection=True, use_mesh_modifiers=True,
+bpy.ops.export_scene.fbx(filepath=os.path.join(EXP, NAME.upper() + "_Modular.fbx"), use_selection=True, use_mesh_modifiers=True,
                          mesh_smooth_type='FACE', bake_anim=True, bake_anim_use_all_actions=False, bake_anim_use_nla_strips=False,
                          add_leaf_bones=False, axis_forward='-Z', axis_up='Y', path_mode='COPY', embed_textures=False, object_types={'MESH'})
 log("modular FBX done")
@@ -64,7 +65,7 @@ for o in parts:
 vl.update()
 select_only(dups)
 bpy.ops.object.join()
-game = vl.objects.active; game.name = "SM_Pulsar_MK9"; game.data.name = "SM_Pulsar_MK9"
+game = vl.objects.active; game.name = "SM_" + NAME; game.data.name = "SM_" + NAME
 quads = sum(1 for p in game.data.polygons if len(p.vertices) == 4); ngon = sum(1 for p in game.data.polygons if len(p.vertices) > 4)
 tri0 = sum(1 for p in game.data.polygons if len(p.vertices) == 3)
 log("joined: verts", len(game.data.vertices), "faces", len(game.data.polygons), "quads", quads, "tris", tri0, "ngons", ngon)
@@ -76,7 +77,7 @@ bpy.ops.object.mode_set(mode='OBJECT')
 log("UV unwrap done")
 tm = game.modifiers.new("Triangulate", 'TRIANGULATE'); tm.quad_method = 'SHORTEST_DIAGONAL'; tm.keep_custom_normals = True
 me = bpy.data.meshes.new_from_object(game.evaluated_get(bpy.context.evaluated_depsgraph_get()))
-old = game.data; game.modifiers.clear(); game.data = me; bpy.data.meshes.remove(old); me.name = "SM_Pulsar_MK9"
+old = game.data; game.modifiers.clear(); game.data = me; bpy.data.meshes.remove(old); me.name = "SM_" + NAME
 TRIS = len(game.data.polygons)
 log("game mesh triangles:", TRIS, "verts:", len(game.data.vertices))
 
@@ -136,29 +137,35 @@ def save(img, fn):
 IMG = {}
 for name, sock, srgb in (("BaseColor", "OUT_COLOR", True), ("Roughness", "OUT_ROUGH", False),
                          ("Metallic", "OUT_METAL", False), ("Emissive", "OUT_EMIT", True)):
-    img = new_img("T_Pulsar_" + name, srgb)
+    img = new_img("T_%s_%s" % (NAME, name), srgb)
     sc.cycles.samples = 2
     u = route(sock); target(img)
     bpy.ops.object.bake(type='EMIT')
     unroute(u)
-    save(img, "T_Pulsar_%s.png" % name); IMG[name] = img
-img = new_img("T_Pulsar_Normal", False); target(img); sc.cycles.samples = 2
+    save(img, "T_%s_%s.png" % (NAME, name)); IMG[name] = img
+img = new_img("T_%s_Normal" % NAME, False); target(img); sc.cycles.samples = 2
 bpy.ops.object.bake(type='NORMAL', normal_space='TANGENT')
-save(img, "T_Pulsar_Normal.png"); IMG["Normal"] = img
-img = new_img("T_Pulsar_AO", False); target(img); sc.cycles.samples = 24
+save(img, "T_%s_Normal.png" % NAME); IMG["Normal"] = img
+# AO is low-frequency: bake at half size, then upsample (keeps the bake practical on CPU)
+img = bpy.data.images.new("T_%s_AO" % NAME, SIZE // 2, SIZE // 2, alpha=False); img.colorspace_settings.name = 'Non-Color'
+target(img); sc.cycles.samples = 10
 bpy.ops.object.bake(type='AO')
-save(img, "T_Pulsar_AO.png"); IMG["AO"] = img
+save(img, "T_%s_AO.png" % NAME); IMG["AO"] = img
+from PIL import Image, ImageFilter
+Image.MAX_IMAGE_PIXELS = None
+_p = os.path.join(TEX, "T_%s_AO.png" % NAME)
+Image.open(_p).convert("L").filter(ImageFilter.GaussianBlur(1.2)).resize((SIZE, SIZE), Image.LANCZOS).save(_p)
 
 # packed ORM (R = AO, G = Roughness, B = Metallic) for UE5 / Unity HDRP mask workflows
 from PIL import Image
 Image.MAX_IMAGE_PIXELS = None
-ch = [Image.open(os.path.join(TEX, "T_Pulsar_%s.png" % n)).convert("L") for n in ("AO", "Roughness", "Metallic")]
-Image.merge("RGB", ch).save(os.path.join(TEX, "T_Pulsar_ORM.png"))
-orm = bpy.data.images.load(os.path.join(TEX, "T_Pulsar_ORM.png")); orm.colorspace_settings.name = 'Non-Color'
+ch = [Image.open(os.path.join(TEX, "T_%s_%s.png" % (NAME, n))).convert("L") for n in ("AO", "Roughness", "Metallic")]
+Image.merge("RGB", ch).save(os.path.join(TEX, "T_%s_ORM.png" % NAME))
+orm = bpy.data.images.load(os.path.join(TEX, "T_%s_ORM.png" % NAME)); orm.colorspace_settings.name = 'Non-Color'
 log("ORM packed")
 
 # ---------------------------------------------------------------- 4. single baked material + game exports
-gm = bpy.data.materials.new("MI_Pulsar_MK9"); gm.use_nodes = True
+gm = bpy.data.materials.new("MI_" + NAME); gm.use_nodes = True
 nt = gm.node_tree; b = nt.nodes["Principled BSDF"]
 
 
@@ -190,11 +197,11 @@ for o in extras:
 for o in vl.objects:
     o.hide_render = False
 select_only([game] + extras, game)
-bpy.ops.export_scene.fbx(filepath=os.path.join(EXP, "SM_Pulsar_MK9_Game.fbx"), use_selection=True, use_mesh_modifiers=True,
+bpy.ops.export_scene.fbx(filepath=os.path.join(EXP, "SM_%s_Game.fbx" % NAME), use_selection=True, use_mesh_modifiers=True,
                          mesh_smooth_type='FACE', use_tspace=True, bake_anim=False, add_leaf_bones=False,
                          axis_forward='-Z', axis_up='Y', path_mode='AUTO', object_types={'MESH'})
 log("game FBX done")
-bpy.ops.export_scene.gltf(filepath=os.path.join(EXP, "SM_Pulsar_MK9_Game.glb"), export_format='GLB', use_selection=True,
+bpy.ops.export_scene.gltf(filepath=os.path.join(EXP, "SM_%s_Game.glb" % NAME), export_format='GLB', use_selection=True,
                           export_apply=True, export_animations=False, export_yup=True, export_image_format='JPEG',
                           export_jpeg_quality=92, export_tangents=False)
 log("game GLB done")
@@ -202,7 +209,7 @@ log("game GLB done")
 for o in parts:
     if o not in extras:
         o.hide_viewport = True; o.hide_render = True
-bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "blender", "PULSAR_MK9_GameMesh_Baked.blend"), relative_remap=True)
+bpy.ops.wm.save_as_mainfile(filepath=os.path.join(ROOT, "blender", NAME.upper() + "_GameMesh_Baked.blend"), relative_remap=True)
 with open(os.path.join(EXP, "stats.txt"), "w") as f:
     f.write("game_mesh_triangles=%d\ngame_mesh_vertices=%d\nmodular_parts=%d\ntexture_size=%d\n" % (TRIS, len(game.data.vertices), len(parts), SIZE))
 log("ALL DONE tris", TRIS)

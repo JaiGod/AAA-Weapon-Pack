@@ -1,0 +1,244 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulsar Armory · JaKing Studios</title>
+<meta name="description" content="Nine modular sci-fi energy weapons built in Blender by JaKing Studios, in eight colour schemes including Christmas and Halloween. View every item in 3D in your browser.">
+<style>
+:root{--bg:#05070c;--panel:#0b111b;--line:#172536;--ink:#e6f1fb;--mute:#8aa0b6;--cy:#3fd0ff;--cy2:#0a84ff}
+*{box-sizing:border-box}
+html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Segoe UI",system-ui,-apple-system,Roboto,Arial,sans-serif}
+a{color:var(--cy)}
+header{padding:22px 22px 10px;max-width:1280px;margin:0 auto}
+.kicker{font-size:12px;letter-spacing:.24em;text-transform:uppercase;color:var(--cy)}
+h1{margin:4px 0 4px;font-size:clamp(28px,4.4vw,46px);letter-spacing:.02em;text-wrap:balance}
+.sub{color:var(--mute);max-width:70ch;margin:0}
+main{max-width:1280px;margin:0 auto;padding:0 22px 40px}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:16px 0 10px}
+.tabs button,.tools button{background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:9px 14px;border-radius:8px;cursor:pointer;font:inherit}
+.tabs button[aria-pressed=true],.tools button[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset;color:#fff}
+.tabs small{display:block;color:var(--mute);font-size:11px}
+.skins{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 10px;align-items:center}
+.skins span{color:var(--mute);font-size:13px;margin-right:4px}
+.skins button{display:flex;align-items:center;gap:7px;background:var(--panel);border:1px solid var(--line);color:var(--ink);padding:6px 11px;border-radius:999px;cursor:pointer;font:inherit;font-size:13px}
+.skins button[aria-pressed=true]{border-color:var(--cy);box-shadow:0 0 0 1px var(--cy) inset}
+.skins i{width:14px;height:14px;border-radius:50%;display:inline-block;border:1px solid rgba(255,255,255,.35)}
+.music{display:flex;gap:12px;align-items:center;flex-wrap:wrap;margin-top:22px}
+.music button{background:var(--cy2);border:0;color:#fff;padding:9px 16px;border-radius:8px;cursor:pointer;font:inherit;font-weight:600}
+.music p{margin:0;color:var(--mute);font-size:13px;max-width:80ch}
+.all{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px;margin-top:10px}
+.all button{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:0;overflow:hidden;cursor:pointer;color:var(--ink);font:inherit;text-align:left}
+.all img{width:100%;aspect-ratio:16/9;object-fit:cover;display:block}
+.all b{display:block;padding:8px 10px 0}.all small{display:block;padding:0 10px 9px;color:var(--mute)}
+.stage{position:relative;border:1px solid var(--line);border-radius:12px;overflow:hidden;background:radial-gradient(900px 500px at 50% 35%,#0d1a2a 0,#05070c 70%)}
+#view{display:block;width:100%;height:min(66vh,640px);touch-action:none}
+.tools{position:absolute;left:12px;bottom:12px;display:flex;gap:8px;flex-wrap:wrap}
+.tools button{padding:7px 11px;font-size:13px;background:rgba(11,17,27,.82)}
+.hud{position:absolute;right:12px;top:12px;text-align:right;font-size:12px;color:var(--mute);background:rgba(5,7,12,.6);padding:8px 10px;border-radius:8px;border:1px solid var(--line)}
+.hud b{color:var(--ink);font-size:15px;display:block}
+#load{position:absolute;inset:0;display:grid;place-items:center;color:var(--mute);pointer-events:none}
+.cols{display:grid;grid-template-columns:1.2fr 1fr;gap:22px;margin-top:22px}
+@media (max-width:860px){.cols{grid-template-columns:1fr}}
+h2{font-size:17px;letter-spacing:.08em;text-transform:uppercase;color:var(--cy);margin:0 0 10px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px}
+table{border-collapse:collapse;width:100%}
+td{padding:6px 0;border-bottom:1px solid var(--line);vertical-align:top}
+td:first-child{color:var(--mute);width:42%}
+td:last-child{font-variant-numeric:tabular-nums}
+.dl{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.dl a{border:1px solid var(--line);padding:6px 10px;border-radius:8px;text-decoration:none;font-size:13px}
+.dl a:hover{border-color:var(--cy)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:10px}
+.gallery a{display:block;border:1px solid var(--line);border-radius:10px;overflow:hidden;aspect-ratio:16/9;background:#000}
+.gallery img{width:100%;height:100%;object-fit:cover;display:block}
+footer{color:var(--mute);font-size:13px;text-align:center;padding:26px}
+</style>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/"}}</script>
+</head>
+<body>
+<header>
+  <div class="kicker">JaKing Studios · Prototype line 2150</div>
+  <h1>Pulsar Armory</h1>
+  <p class="sub">Nine modular energy weapons and emplacements modelled in Blender with Python, each in eight colour schemes including Christmas and Halloween editions. Pick an item, pick a colour, drag to orbit, scroll to zoom.</p>
+</header>
+<main>
+  <div class="tabs" id="tabs"></div>
+  <div class="skins" id="skins"><span>Colour scheme</span></div>
+  <div class="stage">
+    <canvas id="view"></canvas>
+    <div id="load">Loading model…</div>
+    <div class="hud"><b id="hudName"></b><span id="hudClass"></span></div>
+    <div class="tools">
+      <button id="bMode" aria-pressed="false">Baked game mesh</button>
+      <button id="bSpin" aria-pressed="true">Auto-rotate</button>
+      <button id="bAnim" aria-pressed="true">Animation</button>
+      <button id="bBloom" aria-pressed="true">Glow</button>
+    </div>
+  </div>
+  <section class="card music">
+    <button id="bMusic" aria-pressed="false">▶ Play music</button>
+    <audio id="music" loop preload="none" src="https://commons.wikimedia.org/wiki/Special:FilePath/Holst-_mars.ogg"></audio>
+    <p>Music: Gustav Holst, “Mars, the Bringer of War” from <i>The Planets</i> (1916), performed by the United States Air Force Heritage of America Band. A human orchestral performance in the public domain, streamed from <a href="https://commons.wikimedia.org/wiki/File:Holst-_mars.ogg">Wikimedia Commons</a>. No AI-generated music is used on this site.</p>
+  </section>
+  <div class="cols">
+    <section class="card">
+      <h2>Renders</h2>
+      <div class="gallery" id="gallery"></div>
+    </section>
+    <section class="card">
+      <h2>Asset details</h2>
+      <table id="specs"></table>
+      <div class="dl" id="dl"></div>
+    </section>
+  </div>
+  <section class="card" style="margin-top:22px">
+    <h2>All items</h2>
+    <div class="all" id="all"></div>
+  </section>
+</main>
+<footer>© Jaineil Rana · JaKing Studios · <a href="https://github.com/JaiGod">github.com/JaiGod</a></footer>
+
+<script type="module">
+import * as THREE from 'three';
+import {OrbitControls} from 'three/addons/controls/OrbitControls.js';
+import {GLTFLoader} from 'three/addons/loaders/GLTFLoader.js';
+import {RoomEnvironment} from 'three/addons/environments/RoomEnvironment.js';
+import {EffectComposer} from 'three/addons/postprocessing/EffectComposer.js';
+import {RenderPass} from 'three/addons/postprocessing/RenderPass.js';
+import {UnrealBloomPass} from 'three/addons/postprocessing/UnrealBloomPass.js';
+import {OutputPass} from 'three/addons/postprocessing/OutputPass.js';
+
+const WEAPONS = await (await fetch('weapons.json')).json();
+const $ = id => document.getElementById(id);
+const canvas = $('view');
+const renderer = new THREE.WebGLRenderer({canvas, antialias:true, alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.0;
+const scene = new THREE.Scene();
+scene.environment = new THREE.PMREMGenerator(renderer).fromScene(new RoomEnvironment(), 0.04).texture;
+const camera = new THREE.PerspectiveCamera(32, 2, 0.01, 50);
+const controls = new OrbitControls(camera, canvas);
+controls.enableDamping = true; controls.autoRotate = true; controls.autoRotateSpeed = 1.1;
+const key = new THREE.DirectionalLight(0xfff4e8, 2.2); key.position.set(1.5, 2.2, 2); scene.add(key);
+const rim = new THREE.DirectionalLight(0x48c8ff, 2.6); rim.position.set(-2, 1.4, -1.6); scene.add(rim);
+const composer = new EffectComposer(renderer);
+composer.addPass(new RenderPass(scene, camera));
+const bloom = new UnrealBloomPass(new THREE.Vector2(1, 1), 0.75, 0.55, 0.9); composer.addPass(bloom);
+composer.addPass(new OutputPass());
+
+const loader = new GLTFLoader();
+const SKINS = {
+  arctic:   {label:'Arctic',    ceramic:[0.84,0.86,0.88], graphite:[0.040,0.044,0.052], alu:[0.72,0.74,0.77], glow:[0.0,0.42,1.0],  core:[0.22,0.72,1.0]},
+  crimson:  {label:'Crimson',   ceramic:[0.022,0.022,0.026], graphite:[0.090,0.092,0.100], alu:[0.50,0.51,0.53], glow:[1.0,0.045,0.02], core:[1.0,0.30,0.12]},
+  desert:   {label:'Desert',    ceramic:[0.52,0.39,0.23], graphite:[0.060,0.052,0.042], alu:[0.62,0.58,0.50], glow:[1.0,0.36,0.02], core:[1.0,0.62,0.18]},
+  toxic:    {label:'Toxic',     ceramic:[0.115,0.165,0.075], graphite:[0.030,0.034,0.030], alu:[0.55,0.58,0.52], glow:[0.22,1.0,0.03], core:[0.60,1.0,0.25]},
+  royal:    {label:'Royal',     ceramic:[0.17,0.035,0.36], graphite:[0.035,0.030,0.050], alu:[0.90,0.63,0.22], glow:[1.0,0.06,0.62], core:[1.0,0.45,0.85]},
+  solar:    {label:'Solar',     ceramic:[0.80,0.21,0.025], graphite:[0.030,0.045,0.075], alu:[0.75,0.77,0.80], glow:[0.0,0.85,0.75], core:[0.40,1.0,0.90]},
+  christmas:{label:'Christmas', ceramic:[0.50,0.015,0.025], graphite:[0.015,0.13,0.045], alu:[0.95,0.70,0.25], glow:[1.0,0.72,0.30], core:[1.0,0.90,0.60]},
+  halloween:{label:'Halloween', ceramic:[0.85,0.24,0.008], graphite:[0.020,0.018,0.026], alu:[0.30,0.13,0.46], glow:[0.50,0.06,1.0], core:[0.50,1.0,0.10]},
+};
+let cur = null, mixer = null, glow = [], sparks = null, state = {i:0, baked:false, anim:true, skin:'arctic'};
+function applySkin(){
+  const k = SKINS[state.skin];
+  if (!cur || state.baked) return;
+  cur.traverse(o => { if (!o.isMesh) return; const m = o.material, n = m.name;
+    if (/Ceramic/.test(n)) m.color.setRGB(...k.ceramic);
+    else if (/Graphite/.test(n)) m.color.setRGB(...k.graphite);
+    else if (/Alu/.test(n)) m.color.setRGB(...k.alu);
+    else if (/Cyan/.test(n)) m.emissive.setRGB(...k.glow);
+    else if (/Core/.test(n)) m.emissive.setRGB(...k.core);
+  });
+  if (sparks) sparks.material.color.setRGB(...k.core);
+  rim.color.setRGB(...k.glow.map(v => 0.35 + 0.65 * v));
+  document.querySelectorAll('#skins button').forEach(b => b.setAttribute('aria-pressed', b.dataset.k === state.skin));
+}
+const clock = new THREE.Clock();
+
+function resize(){
+  const w = canvas.clientWidth, h = canvas.clientHeight;
+  renderer.setSize(w, h, false); composer.setSize(w, h); camera.aspect = w / h; camera.updateProjectionMatrix();
+}
+addEventListener('resize', resize);
+
+function makeSparks(box){
+  const n = 140, g = new THREE.BufferGeometry(), p = new Float32Array(n * 3), seed = new Float32Array(n);
+  for (let i = 0; i < n; i++) seed[i] = Math.random();
+  g.setAttribute('position', new THREE.BufferAttribute(p, 3));
+  const pts = new THREE.Points(g, new THREE.PointsMaterial({color:0x7fe3ff, size:0.006, transparent:true, opacity:0.9, depthWrite:false}));
+  pts.userData = {seed, origin:new THREE.Vector3(box.max.x, WEAPONS[state.i].muzzle_y, 0), len:(box.max.x - box.min.x) * 0.22};
+  return pts;
+}
+
+async function load(){
+  const w = WEAPONS[state.i];
+  $('load').style.display = 'grid';
+  if (cur){ scene.remove(cur); cur.traverse(o => {o.geometry?.dispose();}); }
+  if (sparks){ scene.remove(sparks); sparks = null; }
+  const url = `${w.slug}/export/` + (state.baked ? `SM_${w.name}_Game.glb` : `${w.name.toUpperCase()}_Modular.glb`);
+  const gltf = await loader.loadAsync(url);
+  cur = gltf.scene; scene.add(cur);
+  glow = [];
+  cur.traverse(o => {
+    if (!o.isMesh) return;
+    const m = o.material;
+    if (/Cyan|Core/.test(m.name)){ glow.push({m, base:m.emissiveIntensity, core:/Core/.test(m.name)}); }
+    if (/Hologram|Holo/.test(m.name)){ m.transparent = true; m.depthWrite = false; m.side = THREE.FrontSide; }
+    if (/Glass/.test(m.name)){ m.transparent = true; m.opacity = 0.2; m.depthWrite = false; }
+  });
+  const box = new THREE.Box3().setFromObject(cur), c = box.getCenter(new THREE.Vector3()), s = box.getSize(new THREE.Vector3());
+  const d = Math.max(s.x, s.y * 1.9) * 1.55;
+  controls.target.copy(c); camera.position.set(c.x + d * 0.62, c.y + d * 0.28, c.z + d * 0.74);
+  camera.near = d / 100; camera.far = d * 20; camera.updateProjectionMatrix();
+  sparks = makeSparks(box); scene.add(sparks);
+  applySkin();
+  mixer = null;
+  if (gltf.animations.length){ mixer = new THREE.AnimationMixer(cur); gltf.animations.forEach(a => mixer.clipAction(a).play()); }
+  $('load').style.display = 'none';
+  $('hudName').textContent = w.title; $('hudClass').textContent = w.cls;
+  $('specs').innerHTML = [
+    ['Class', w.cls], ['Colour schemes', Object.values(SKINS).map(k => k.label).join(', ')], ['Modular parts', w.parts], ['Game mesh', `${w.tris.toLocaleString()} triangles`],
+    ['Textures', `${w.tex}×${w.tex} PBR: BaseColor, Normal, Roughness, Metallic, AO, Emissive, ORM`],
+    ['Animation', '120-frame loop: ' + w.anim], ['Formats', '.blend, .fbx, .glb'], ['Engines', 'Unreal Engine 5, Unity HDRP, VR']
+  ].map(r => `<tr><td>${r[0]}</td><td>${r[1]}</td></tr>`).join('');
+  const gh = 'https://github.com/JaiGod/AAA-Weapon-Pack/tree/' + (window.PULSAR_BRANCH || 'main') + '/pulsar-armory/' + w.slug;
+  $('dl').innerHTML = `<a href="${w.slug}/blender/${w.file}.blend">.blend</a><a href="${w.slug}/export/SM_${w.name}_Game.fbx">Game FBX</a><a href="${w.slug}/export/${w.name.toUpperCase()}_Modular.fbx">Modular FBX</a><a href="${w.slug}/export/SM_${w.name}_Game.glb">GLB</a><a href="${gh}">All files on GitHub</a>`;
+  $('gallery').innerHTML = w.renders.map(r => `<a href="${w.slug}/renders/${r}"><img loading="lazy" src="${w.slug}/renders/${r.replace('.png', '.jpg')}" alt="${w.title} render"></a>`).join('');
+  document.querySelectorAll('#tabs button').forEach((b, i) => b.setAttribute('aria-pressed', i === state.i));
+}
+
+$('tabs').innerHTML = WEAPONS.map((w, i) => `<button data-i="${i}">${w.title}<small>${w.cls}</small></button>`).join('');
+const css = c => `rgb(${c.map(v => Math.round(255 * Math.pow(v, 1 / 2.2))).join(',')})`;
+$('skins').insertAdjacentHTML('beforeend', Object.entries(SKINS).map(([k, v]) => `<button data-k="${k}"><i style="background:linear-gradient(135deg,${css(v.ceramic)} 50%,${css(v.glow)} 50%)"></i>${v.label}</button>`).join(''));
+$('skins').onclick = e => { const b = e.target.closest('button'); if (!b) return; state.skin = b.dataset.k;
+  if (state.baked){ state.baked = false; $('bMode').setAttribute('aria-pressed', false); load(); } else applySkin(); };
+$('all').innerHTML = WEAPONS.map((w, i) => `<button data-i="${i}"><img loading="lazy" src="${w.slug}/renders/05_hero.jpg" alt="${w.title}"><b>${w.title}</b><small>${w.cls}</small></button>`).join('');
+$('all').onclick = e => { const b = e.target.closest('button'); if (b){ state.i = +b.dataset.i; load(); scrollTo({top:0, behavior:'smooth'}); } };
+$('bMusic').onclick = () => { const a = $('music'), on = a.paused; if (on){ a.volume = 0.6; a.play().catch(() => {}); } else a.pause();
+  $('bMusic').textContent = on ? '❚❚ Pause music' : '▶ Play music'; $('bMusic').setAttribute('aria-pressed', on); };
+$('tabs').onclick = e => { const b = e.target.closest('button'); if (b){ state.i = +b.dataset.i; load(); } };
+const toggle = (id, fn) => $(id).onclick = () => { const on = $(id).getAttribute('aria-pressed') !== 'true'; $(id).setAttribute('aria-pressed', on); fn(on); };
+toggle('bMode', on => { state.baked = on; load(); });
+toggle('bSpin', on => controls.autoRotate = on);
+toggle('bAnim', on => state.anim = on);
+toggle('bBloom', on => bloom.enabled = on);
+
+function tick(){
+  const dt = clock.getDelta(), t = clock.elapsedTime;
+  if (mixer && state.anim) mixer.update(dt);
+  for (const g of glow) g.m.emissiveIntensity = g.base * (g.core ? 1 + 0.35 * Math.sin(t * 6) : 1 + 0.25 * Math.sin(t * 3));
+  if (sparks){
+    const p = sparks.geometry.attributes.position, u = sparks.userData;
+    for (let i = 0; i < p.count; i++){
+      const s = u.seed[i], life = (t * (0.35 + s * 0.5) + s * 7) % 1;
+      p.setXYZ(i, u.origin.x + life * u.len, u.origin.y + Math.sin(s * 91 + t) * 0.02 * life * 3, Math.cos(s * 57 + t * 1.3) * 0.02 * life * 3);
+    }
+    p.needsUpdate = true; sparks.visible = state.anim;
+  }
+  controls.update(); composer.render();
+  requestAnimationFrame(tick);
+}
+resize(); await load(); tick();
+</script>
+</body>
+</html>
