@@ -16,6 +16,7 @@ Nine modular sci-fi energy weapons from the year 2150, modelled in Blender 5.3 e
 | <img src="titan-rl4/renders/05_hero.jpg" width="200" alt=""> | **TITAN RL-4** | Plasma rocket launcher | 59 | 31,400 | 2K |
 | <img src="vortex-m6/renders/05_hero.jpg" width="200" alt=""> | **VORTEX M-6** | Rotary plasma minigun | 47 | 24,584 | 2K |
 | <img src="zenith-oc1/renders/05_hero.jpg" width="200" alt=""> | **ZENITH OC-1** | Orbital strike cannon satellite | 64 | 20,452 | 2K |
+| <img src="bastion-t3/renders/05_hero.jpg" width="200" alt=""> | **BASTION T-3** | Triple-barrel defence turret | 74 | 38,408 | 2K |
 
 ## What each weapon folder contains
 
@@ -33,8 +34,14 @@ Arctic (white / cyan, the baked default), Crimson, Desert, Toxic, Royal, Solar, 
 <img src="pulsar-mk9/renders/05_hero_christmas.jpg" width="49%" alt="">
 <img src="pulsar-mk9/renders/05_hero_crimson.jpg" width="49%" alt="">
 <img src="pulsar-mk9/renders/05_hero_halloween.jpg" width="49%" alt="">
+<img src="nova-p7/renders/05_hero_royal.jpg" width="49%" alt="">
+<img src="strix-s9/renders/05_hero_solar.jpg" width="49%" alt="">
+<img src="hammer-sg8/renders/05_hero_toxic.jpg" width="49%" alt="">
+<img src="lance-r12/renders/05_hero_desert.jpg" width="49%" alt="">
 <img src="titan-rl4/renders/05_hero_halloween.jpg" width="49%" alt="">
 <img src="vortex-m6/renders/05_hero_christmas.jpg" width="49%" alt="">
+<img src="zenith-oc1/renders/05_hero_crimson.jpg" width="49%" alt="">
+<img src="bastion-t3/renders/05_hero_halloween.jpg" width="49%" alt="">
 
 Build any weapon in any scheme:
 

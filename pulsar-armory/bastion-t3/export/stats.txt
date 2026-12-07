@@ -1,0 +1,4 @@
+game_mesh_triangles=38408
+game_mesh_vertices=20938
+modular_parts=74
+texture_size=2048

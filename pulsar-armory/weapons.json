@@ -34,7 +34,8 @@
   "tex": 2048,
   "renders": [
    "01_left_profile.png",
-   "05_hero.png"
+   "05_hero.png",
+   "05_hero_royal.png"
   ]
  },
  {
@@ -50,7 +51,8 @@
   "tex": 2048,
   "renders": [
    "01_left_profile.png",
-   "05_hero.png"
+   "05_hero.png",
+   "05_hero_solar.png"
   ]
  },
  {
@@ -66,7 +68,8 @@
   "tex": 2048,
   "renders": [
    "01_left_profile.png",
-   "05_hero.png"
+   "05_hero.png",
+   "05_hero_toxic.png"
   ]
  },
  {
@@ -82,7 +85,8 @@
   "tex": 2048,
   "renders": [
    "01_left_profile.png",
-   "05_hero.png"
+   "05_hero.png",
+   "05_hero_desert.png"
   ]
  },
  {
@@ -132,7 +136,25 @@
   "tex": 2048,
   "renders": [
    "01_left_profile.png",
-   "05_hero.png"
+   "05_hero.png",
+   "05_hero_crimson.png"
+  ]
+ },
+ {
+  "slug": "bastion-t3",
+  "name": "Bastion_T3",
+  "file": "BASTION_T3_DefenceTurret",
+  "title": "BASTION T-3",
+  "cls": "Triple-barrel defence turret",
+  "anim": "reactor rings, hologram",
+  "muzzle_y": 0.48,
+  "parts": 74,
+  "tris": 38408,
+  "tex": 2048,
+  "renders": [
+   "01_left_profile.png",
+   "05_hero.png",
+   "05_hero_halloween.png"
   ]
  }
 ]
